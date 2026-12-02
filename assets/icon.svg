@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">NT</text>
+  <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#16161e"/>
+    <path d="M17 0h47v64H9z" fill="#191a23"/>
+    <path d="M29 0h35v64H21z" fill="#1c1d28"/>
+    <path d="M41 0h23v64H33z" fill="#242533"/>
+    <path d="M53 0h11v64H45z" fill="#2b2c3d"/>
+    <path d="M53 0L45 64" stroke="#b2b6fe" stroke-width="1.5"/>
+  </g>
+  <text x="29" y="33" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#dac8ff">Ph</text>
 </svg>

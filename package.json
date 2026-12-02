@@ -1,0 +1,13 @@
+{
+  "name": "phiolet-dev",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the Phiolet theme. The VS Code extension itself is in vscode/.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "shiki": "^4.6.0"
+  }
+}

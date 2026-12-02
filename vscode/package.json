@@ -1,0 +1,56 @@
+{
+  "name": "phiolet",
+  "displayName": "Phiolet",
+  "description": "A high-contrast dark theme in blues and purples, with five background darkness levels.",
+  "version": "0.1.0",
+  "publisher": "fzizzle",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fzizzle/phiolet"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "high contrast",
+    "purple",
+    "blue",
+    "violet",
+    "italic"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Phiolet Deep",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phiolet-deep-color-theme.json"
+      },
+      {
+        "label": "Phiolet Between",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phiolet-between-color-theme.json"
+      },
+      {
+        "label": "Phiolet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phiolet-color-theme.json"
+      },
+      {
+        "label": "Phiolet Light",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phiolet-light-color-theme.json"
+      },
+      {
+        "label": "Phiolet Lighter",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phiolet-lighter-color-theme.json"
+      }
+    ]
+  }
+}
