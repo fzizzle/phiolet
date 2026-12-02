@@ -1,6 +1,6 @@
 # Phiolet
 
-Phiolet is a high-contrast dark theme for Zed, VS Code and T3 Code. Code is coloured in blues and purples only, on white plain text. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.
+Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples only, on white plain text. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.
 
 ![A scan line sweeps across an editor and steps the background through five darkness levels, from Deep to Lighter.](assets/darkness.webp)
 
@@ -32,14 +32,14 @@ The contrast column gives the WCAG contrast ratio against the editor background,
 | Punctuation | `#dee0e2` | 13.6 to 10.4 |
 | Comments | `#c4c6c8` | 10.5 to 8.0 |
 | Keywords | `#87c8ff` | 10.1 to 7.7 |
-| Functions | `#dac8ff` | 11.7 to 8.9 |
+| Functions, titles and headings | `#dac8ff` | 11.7 to 8.9 |
 | Strings | `#98a8ff` | 8.0 to 6.1 |
 | Types | `#abf0ff` | 14.3 to 10.9 |
 | Numbers, constants, decorators | `#ea8dff` | 8.4 to 6.4 |
 
 ## Screenshots
 
-These images are renders, not captures of an editor. The code is highlighted by [Shiki](https://shiki.style) with the VS Code theme file from this repository, inside a drawn editor window. The font is Dank Mono.
+The editor images are renders, not captures of an editor. The code is highlighted by [Shiki](https://shiki.style) with the VS Code theme file from this repository, inside a drawn editor window. The font is Dank Mono.
 
 ![Python in Phiolet Between.](assets/phiolet-between.png)
 
@@ -56,9 +56,28 @@ These images are renders, not captures of an editor. The code is highlighted by 
 
 </details>
 
+### Obsidian
+
+The Obsidian images are captures of the app itself. [`scripts/obsidian-preview.mjs`](scripts/obsidian-preview.mjs) opens the sample notes in `scripts/obsidian-vault/` in Obsidian and saves a screenshot.
+
+![A note in Obsidian with Phiolet Between: lilac headings, blue links and tags, a callout and a Python code block.](assets/obsidian-phiolet-between.png)
+
+![The lower half of the same note: the code block, a table, a blockquote and a task list.](assets/obsidian-phiolet-between-lower.png)
+
+<details>
+<summary>All five levels in Obsidian</summary>
+
+![Obsidian with Phiolet Deep.](assets/obsidian-phiolet-deep.png)
+![Obsidian with Phiolet Between.](assets/obsidian-phiolet-between.png)
+![Obsidian with Phiolet.](assets/obsidian-phiolet.png)
+![Obsidian with Phiolet Light.](assets/obsidian-phiolet-light.png)
+![Obsidian with Phiolet Lighter.](assets/obsidian-phiolet-lighter.png)
+
+</details>
+
 ## Install
 
-Phiolet is not yet in the Zed extension list or the VS Code Marketplace, so it installs from this repository.
+Phiolet is not yet in the Zed extension list, the VS Code Marketplace or Obsidian's community themes, so it installs from this repository.
 
 ### Zed
 
@@ -89,9 +108,26 @@ Phiolet is not yet in the Zed extension list or the VS Code Marketplace, so it i
 
 3. Run **Preferences: Color Theme** from the command palette and choose a Phiolet theme.
 
+### Obsidian
+
+The Obsidian theme is dark only. Each darkness level is its own theme, so no plugin is needed to switch between them.
+
+1. Clone the repository and copy the five theme folders into your vault's theme folder. Set `VAULT` to the path of your vault first.
+
+   ```sh
+   git clone https://github.com/fzizzle/phiolet
+   VAULT="$HOME/path/to/your/vault"
+   mkdir -p "$VAULT/.obsidian/themes"
+   cp -r phiolet/obsidian/Phiolet* "$VAULT/.obsidian/themes/"
+   ```
+
+2. Open **Settings → Appearance → Themes** and choose a Phiolet theme.
+
+A CSS snippet that sets colours takes priority over the theme. Turn such snippets off under **Settings → Appearance → CSS snippets** if the colours look wrong.
+
 ### T3 Code
 
-T3 Code themes colour the app itself. They do not change the syntax colours in code blocks.
+The T3 Code themes colour the app, its links and the code blocks in chat. T3 Code has no setting for links or for syntax colours, so the themes recolour those with CSS that relies on the app's internal names. An update to T3 Code can break that part. The diff panel keeps T3 Code's own syntax colours.
 
 1. Clone the repository and run the installer, which copies the five theme files into `~/.t3/userdata/themes`:
 
@@ -104,16 +140,23 @@ T3 Code themes colour the app itself. They do not change the syntax colours in c
 
 ## Build
 
-The Zed and VS Code theme files are generated from one palette, [`scripts/palette.mjs`](scripts/palette.mjs). Edit the palette, then regenerate the files:
+The Zed, VS Code and Obsidian theme files are generated from one palette, [`scripts/palette.mjs`](scripts/palette.mjs). Edit the palette, then regenerate the files:
 
 ```sh
-node scripts/build.mjs       # themes/ and vscode/
+node scripts/build.mjs       # themes/, vscode/ and obsidian/
+node scripts/t3code.mjs      # the css field of the themes in t3code/
 npm install                  # once: preview.mjs needs Shiki
-node scripts/preview.mjs     # screenshots; needs Chromium
+node scripts/preview.mjs     # editor screenshots; needs Chromium
 python3 scripts/showcase.py  # the banded image and the animation; needs Pillow
 ```
 
-The T3 Code themes in `t3code/` are edited by hand.
+In the T3 Code themes in `t3code/`, the colour roles are edited by hand and only the `css` field is generated.
+
+The Obsidian screenshots need Obsidian installed. The script runs it without a window, in a temporary vault of its own:
+
+```sh
+node scripts/obsidian-preview.mjs "obsidian/Phiolet Between" assets/obsidian-phiolet-between.png
+```
 
 ## Licence
 

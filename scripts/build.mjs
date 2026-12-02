@@ -1,10 +1,11 @@
-// Generates the Zed and VS Code theme files from scripts/palette.mjs.
+// Generates the Zed, VS Code and Obsidian theme files from scripts/palette.mjs.
 // Run: node scripts/build.mjs
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VARIANTS, palette, ansi, alpha, mix } from './palette.mjs';
+import { buildObsidian } from './obsidian.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NONE = '#00000000';
@@ -175,7 +176,7 @@ function zedStyle(p) {
       'string.special.symbol': hl(p.num),
       tag: hl(p.kw),
       'text.literal': hl(p.fn),
-      title: hl(p.kw, null, 700),
+      title: hl(p.title, null, 700),
       type: hl(p.type),
       'type.builtin': hl(p.type),
       variable: hl(p.fg),
@@ -562,7 +563,7 @@ function vscodeTokens(p) {
     rule('Property names in JSON, YAML and CSS', ['support.type.property-name', 'entity.name.tag.yaml', 'support.type.vendored.property-name'], p.kw, ''),
     rule('CSS selectors', ['entity.other.attribute-name.class.css', 'entity.other.attribute-name.id.css', 'entity.other.attribute-name.pseudo-class.css', 'entity.other.attribute-name.pseudo-element.css'], p.fn, ''),
     rule('CSS values', ['support.constant.property-value', 'support.constant.color', 'constant.other.color'], p.num, ''),
-    rule('Markdown headings', ['markup.heading', 'markup.heading entity.name', 'punctuation.definition.heading'], p.kw, 'bold'),
+    rule('Markdown headings', ['markup.heading', 'markup.heading entity.name', 'punctuation.definition.heading'], p.title, 'bold'),
     rule('Markdown bold', ['markup.bold'], p.fg, 'bold'),
     rule('Markdown italic', ['markup.italic'], p.fg, 'italic'),
     rule('Markdown code', ['markup.inline.raw', 'markup.fenced_code.block', 'markup.raw'], p.fn, ''),
@@ -632,3 +633,7 @@ write('vscode/package.json', {
     themes: VARIANTS.map((v) => ({ label: v.name, uiTheme: 'vs-dark', path: `./themes/${v.id}-color-theme.json` })),
   },
 });
+
+/* ----------------------------------------------------------- Obsidian */
+
+buildObsidian(ROOT);

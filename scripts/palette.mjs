@@ -89,6 +89,7 @@ export function palette(v) {
     dim: gray(0.62),      // placeholders, disabled
 
     ...code,
+    title: code.fn,   // titles and headings: the default purple, the same lilac as functions
 
     // red, amber and green appear only as status colours
     err: '#ffb5ab',
@@ -104,13 +105,16 @@ export function palette(v) {
   };
 }
 
-/** The 16 terminal colours. */
+/**
+ * The 16 terminal colours. Blue, magenta and cyan are the three main code colours:
+ * keywords, functions (the default purple) and strings.
+ */
 export function ansi(p) {
   const lighter = (c) => mix(c, '#ffffff', 0.3);
   return {
     black: p.border, red: p.err, green: p.add, yellow: p.warn,
-    blue: p.kw, magenta: p.num, cyan: p.type, white: p.punct,
+    blue: p.kw, magenta: p.fn, cyan: p.str, white: p.punct,
     brightBlack: p.dim, brightRed: lighter(p.err), brightGreen: lighter(p.add), brightYellow: lighter(p.warn),
-    brightBlue: lighter(p.kw), brightMagenta: p.fn, brightCyan: lighter(p.type), brightWhite: p.fg,
+    brightBlue: lighter(p.kw), brightMagenta: lighter(p.fn), brightCyan: lighter(p.str), brightWhite: p.fg,
   };
 }

@@ -255,16 +255,16 @@
     "terminal.ansiGreen": "#8bf79d",
     "terminal.ansiYellow": "#ffe4a2",
     "terminal.ansiBlue": "#87c8ff",
-    "terminal.ansiMagenta": "#ea8dff",
-    "terminal.ansiCyan": "#abf0ff",
+    "terminal.ansiMagenta": "#dac8ff",
+    "terminal.ansiCyan": "#98a8ff",
     "terminal.ansiWhite": "#dee0e2",
     "terminal.ansiBrightBlack": "#858689",
     "terminal.ansiBrightRed": "#ffcbc4",
     "terminal.ansiBrightGreen": "#aef9ba",
     "terminal.ansiBrightYellow": "#ffecbe",
     "terminal.ansiBrightBlue": "#abd9ff",
-    "terminal.ansiBrightMagenta": "#dac8ff",
-    "terminal.ansiBrightCyan": "#c4f5ff",
+    "terminal.ansiBrightMagenta": "#e5d9ff",
+    "terminal.ansiBrightCyan": "#b7c2ff",
     "terminal.ansiBrightWhite": "#ffffff",
     "minimap.background": "#191a23",
     "minimap.selectionHighlight": "#3a3b4d",
@@ -579,7 +579,7 @@
         "punctuation.definition.heading"
       ],
       "settings": {
-        "foreground": "#87c8ff",
+        "foreground": "#dac8ff",
         "fontStyle": "bold"
       }
     },
