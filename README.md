@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" alt="The Phiolet logo: Ph in lavender on slanted bands of the five backgrounds." width="128">
+
 # Phiolet
 
 Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples on white plain text, with one pale tea green for numbers and constants. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.

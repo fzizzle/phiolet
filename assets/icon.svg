@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
   <g clip-path="url(#r)">
     <rect width="64" height="64" fill="#16161e"/>
     <path d="M17 0h47v64H9z" fill="#191a23"/>
     <path d="M29 0h35v64H21z" fill="#1c1d28"/>
     <path d="M41 0h23v64H33z" fill="#242533"/>
-    <path d="M53 0h11v64H45z" fill="#2b2c3d"/>
-    <path d="M53 0L45 64" stroke="#b2b6fe" stroke-width="1.5"/>
+    <path d="M57 0h7v64H49z" fill="#2b2c3d"/>
+    <path d="M57 0L49 64" stroke="#b2b6fe" stroke-width="1.5"/>
   </g>
-  <text x="29" y="33" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#dac8ff">Ph</text>
+  <path transform="translate(11.02 42.55)" fill="#dac8ff" d="M1.36 0V-21.1H10Q12.43 -21.1 14.22 -20.23Q16 -19.36 16.97 -17.76Q17.94 -16.16 17.94 -13.96Q17.94 -11.78 16.96 -10.18Q15.99 -8.58 14.2 -7.7Q12.4 -6.83 9.97 -6.83H6.46V0ZM6.46 -11.06H9.64Q11.17 -11.06 12.07 -11.84Q12.97 -12.63 12.97 -13.96Q12.97 -15.31 12.07 -16.09Q11.17 -16.88 9.64 -16.88H6.46ZM24.77 -8.13V0H19.9V-21.1H24.77V-12.65Q25.52 -13.88 26.66 -14.58Q27.81 -15.28 29.47 -15.28Q31.9 -15.28 33.26 -13.72Q34.61 -12.16 34.61 -9.4V0H29.74V-8.38Q29.74 -9.71 29.1 -10.41Q28.46 -11.12 27.3 -11.12Q26.15 -11.12 25.46 -10.39Q24.77 -9.66 24.77 -8.13Z"/>
 </svg>
