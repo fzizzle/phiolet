@@ -1,6 +1,6 @@
 # Phiolet
 
-Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples only, on white plain text. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.
+Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples on white plain text, with one pale tea green for numbers and constants. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.
 
 ![A scan line sweeps across an editor and steps the background through five darkness levels, from Deep to Lighter.](assets/darkness.webp)
 
@@ -22,7 +22,7 @@ Each level is a separate theme in the theme picker, so one install gives you all
 
 ![Twelve colour cards: plain text, keywords, functions, strings, types, numbers, comments, punctuation, line numbers, errors, warnings and added lines.](assets/palette.png)
 
-Comments, docstrings, keywords and parameters are italic. Red, amber and green appear only as status colours: errors, warnings and git changes.
+Comments, docstrings, keywords and parameters are italic. Red, amber and a stronger green appear only as status colours: errors, warnings and git changes.
 
 The contrast column gives the WCAG contrast ratio against the editor background, on the darkest level and on the lightest.
 
@@ -35,7 +35,7 @@ The contrast column gives the WCAG contrast ratio against the editor background,
 | Functions, titles and headings | `#dac8ff` | 11.7 to 8.9 |
 | Strings | `#98a8ff` | 8.0 to 6.1 |
 | Types | `#abf0ff` | 14.3 to 10.9 |
-| Numbers, constants, decorators | `#ea8dff` | 8.4 to 6.4 |
+| Numbers, constants, decorators | `#ceecbe` | 14.0 to 10.7 |
 
 ## Screenshots
 
@@ -60,7 +60,7 @@ The editor images are renders, not captures of an editor. The code is highlighte
 
 The Obsidian images are captures of the app itself. [`scripts/obsidian-preview.mjs`](scripts/obsidian-preview.mjs) opens the sample notes in `scripts/obsidian-vault/` in Obsidian and saves a screenshot.
 
-![A note in Obsidian with Phiolet Between: lilac headings, blue links and tags, a callout and a Python code block.](assets/obsidian-phiolet-between.png)
+![A note in Obsidian with Phiolet Between: lilac headings, indigo tags, blue links, a callout and a Python code block.](assets/obsidian-phiolet-between.png)
 
 ![The lower half of the same note: the code block, a table, a blockquote and a task list.](assets/obsidian-phiolet-between-lower.png)
 

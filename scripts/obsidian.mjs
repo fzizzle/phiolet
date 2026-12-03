@@ -41,17 +41,20 @@ function obsidianManifest(v) {
 function obsidianCss(v, p) {
   const white = '#ffffff';
   const orange = mix(p.err, p.warn, 0.5);
-  const borderHover = mix(p.border, p.focus, 0.3);
-  const accentHsl = hexToHsl(p.button);
+  const borderHover = mix(p.border, p.muted, 0.25);
+  const accentHsl = hexToHsl(p.title);
+  const accentHover = mix(p.title, white, 0.35);
+  const accentHoverStrong = mix(p.title, white, 0.5);
+  const linkHover = mix(p.kw, white, 0.35);
+  const tagHover = mix(p.str, white, 0.35);
+  const cyan = linkHover;
+  const pink = accentHover;
 
-  // Darkened status fills keep white --text-on-accent >= 4.5:1 on solid banners and buttons.
-  const errFill = mix(p.err, '#000000', 0.5);
-  const errFillHover = mix(p.err, '#000000', 0.44);
-  const warnFill = mix(p.warn, '#000000', 0.54);
-  const warnFillHover = mix(p.warn, '#000000', 0.48);
-  const addFill = mix(p.add, '#000000', 0.52);
+  // White-mixed status hovers keep dark --text-on-accent (p.side) >= 7:1 on solid status fills.
+  const errFillHover = mix(p.err, white, 0.25);
+  const warnFillHover = mix(p.warn, white, 0.25);
 
-  const highlightBg = alpha(p.warn, 0.28);
+  const highlightBg = alpha(p.title, 0.28);
 
   // Headings use the default purple. Only the two smallest levels fade towards the gray of comments.
   const headings = [p.title, p.title, p.title, p.title, mix(p.title, p.muted, 0.5), p.comment];
@@ -91,12 +94,12 @@ function obsidianCss(v, p) {
   --tab-inner-background-hover: ${p.hover};
   --tab-outline-color: ${p.border};
   --tab-divider-color: ${p.border};
-  --tab-text-color: ${p.dim};
+  --tab-text-color: ${p.muted};
   --tab-text-color-active: ${p.muted};
   --tab-text-color-focused: ${p.muted};
   --tab-text-color-focused-active: ${p.muted};
-  --tab-text-color-focused-highlighted: ${p.kw};
-  --tab-text-color-focused-active-current: ${p.fg};
+  --tab-text-color-focused-highlighted: ${p.title};
+  --tab-text-color-focused-active-current: ${p.title};
   --titlebar-background: ${p.side};
   --titlebar-background-focused: ${p.side};
   --titlebar-border-color: ${p.border};
@@ -108,14 +111,14 @@ function obsidianCss(v, p) {
   --file-header-background: ${p.bg};
   --file-header-background-focused: ${p.bg};
   --divider-color: ${p.border};
-  --divider-color-hover: ${p.focus};
+  --divider-color-hover: ${p.title};
 
   /* Borders, hovers, form fields and interactive surfaces */
   --background-modifier-hover: ${p.hover};
   --background-modifier-active-hover: ${p.active};
   --background-modifier-border: ${p.border};
   --background-modifier-border-hover: ${borderHover};
-  --background-modifier-border-focus: ${p.focus};
+  --background-modifier-border-focus: ${p.title};
   --background-modifier-form-field: ${p.side};
   --background-modifier-form-field-hover: ${p.hover};
   --background-modifier-cover: ${alpha(p.side, 0.7)};
@@ -123,6 +126,11 @@ function obsidianCss(v, p) {
 
   --interactive-normal: ${p.hi};
   --interactive-hover: ${p.active};
+  --nav-item-color: ${p.muted};
+  --nav-item-color-hover: ${p.fg};
+  --nav-item-color-active: ${p.title};
+  --nav-item-color-selected: ${p.title};
+  --nav-item-color-highlighted: ${p.title};
   --nav-item-background-hover: ${p.hover};
   --nav-item-background-active: ${p.hi};
   --nav-item-background-selected: ${p.active};
@@ -132,7 +140,7 @@ function obsidianCss(v, p) {
   --drag-ghost-background: ${alpha(p.side, 0.9)};
   --drag-ghost-text-color: ${p.fg};
   --slider-track-background: ${p.border};
-  --slider-fill-background: ${p.button};
+  --slider-fill-background: ${p.title};
   --slider-thumb-background: ${p.fg};
   --slider-thumb-background-hover: ${p.fg};
   --slider-thumb-border-color: ${p.border};
@@ -160,19 +168,19 @@ function obsidianCss(v, p) {
   --text-normal: ${p.fg};
   --text-muted: ${p.muted};
   --text-faint: ${p.dim};
-  --text-on-accent: ${white};
-  --text-on-accent-inverted: ${p.side};
+  --text-on-accent: ${p.side};
+  --text-on-accent-inverted: ${white};
   --text-selection: ${p.sel};
   --text-highlight-bg: ${highlightBg};
   --highlight-background: ${highlightBg};
-  --caret-color: ${p.accent};
+  --caret-color: ${p.title};
 
   --icon-color: ${p.muted};
   --icon-color-hover: ${p.fg};
-  --icon-color-active: ${p.kw};
-  --icon-color-focused: ${p.fg};
+  --icon-color-active: ${p.title};
+  --icon-color-focused: ${p.title};
   --collapse-icon-color: ${p.dim};
-  --collapse-icon-color-collapsed: ${p.kw};
+  --collapse-icon-color-collapsed: ${p.title};
   --indentation-guide-color: ${alpha(p.border, 0.7)};
   --indentation-guide-color-active: ${alpha(p.muted, 0.5)};
 
@@ -180,22 +188,25 @@ function obsidianCss(v, p) {
   --accent-h: ${accentHsl.h};
   --accent-s: ${accentHsl.s}%;
   --accent-l: ${accentHsl.l}%;
-  --interactive-accent: ${p.button};
-  --interactive-accent-hover: ${p.buttonHover};
-  --checkbox-color: ${p.button};
-  --checkbox-color-hover: ${p.buttonHover};
-  --checkbox-marker-color: ${white};
-  --checkbox-border-color: ${p.dim};
-  --checkbox-border-color-hover: ${p.muted};
+  --color-accent: ${p.title};
+  --color-accent-1: ${accentHover};
+  --color-accent-2: ${accentHoverStrong};
+  --interactive-accent: ${p.title};
+  --interactive-accent-hover: ${accentHover};
+  --checkbox-color: ${p.title};
+  --checkbox-color-hover: ${accentHover};
+  --checkbox-marker-color: ${p.side};
+  --checkbox-border-color: ${p.muted};
+  --checkbox-border-color-hover: ${p.fg};
   --toggle-thumb-color: ${white};
 
   /* Links */
-  --text-accent: ${p.kw};
-  --text-accent-hover: ${p.type};
+  --text-accent: ${p.title};
+  --text-accent-hover: ${accentHover};
   --link-color: ${p.kw};
-  --link-color-hover: ${p.type};
+  --link-color-hover: ${linkHover};
   --link-external-color: ${p.kw};
-  --link-external-color-hover: ${p.type};
+  --link-external-color-hover: ${linkHover};
   --link-unresolved-color: ${p.kw};
   --link-unresolved-opacity: 0.7;
   --link-unresolved-decoration-color: ${alpha(p.kw, 0.35)};
@@ -209,21 +220,23 @@ ${headings.map((colour, i) => `  --h${i + 1}-color: ${colour};`).join('\n')}
   --color-orange: ${orange};
   --color-yellow: ${p.warn};
   --color-green: ${p.add};
-  --color-cyan: ${p.type};
+  --color-cyan: ${cyan};
   --color-blue: ${p.kw};
   --color-purple: ${p.title};
-  --color-pink: ${p.num};
+  --color-pink: ${pink};
 
   --color-red-rgb: ${rgbTriplet(p.err)};
   --color-orange-rgb: ${rgbTriplet(orange)};
   --color-yellow-rgb: ${rgbTriplet(p.warn)};
   --color-green-rgb: ${rgbTriplet(p.add)};
-  --color-cyan-rgb: ${rgbTriplet(p.type)};
+  --color-cyan-rgb: ${rgbTriplet(cyan)};
   --color-blue-rgb: ${rgbTriplet(p.kw)};
   --color-purple-rgb: ${rgbTriplet(p.title)};
-  --color-pink-rgb: ${rgbTriplet(p.num)};
+  --color-pink-rgb: ${rgbTriplet(pink)};
 
   --callout-default: ${p.title};
+  --callout-example: ${p.str};
+  --callout-important: ${p.str};
   --callout-quote: ${p.muted};
   --canvas-background: ${p.bg};
   --canvas-dot-pattern: ${p.border};
@@ -245,18 +258,18 @@ ${headings.map((colour, i) => `  --h${i + 1}-color: ${colour};`).join('\n')}
   --code-important: ${p.warn};
 
   /* Tags, lists, blockquotes, rules and tables */
-  --tag-color: ${p.kw};
-  --tag-color-hover: ${p.type};
-  --tag-background: ${alpha(p.kw, 0.14)};
-  --tag-background-hover: ${alpha(p.kw, 0.24)};
-  --tag-border-color: ${alpha(p.kw, 0.25)};
-  --tag-border-color-hover: ${alpha(p.kw, 0.4)};
+  --tag-color: ${p.str};
+  --tag-color-hover: ${tagHover};
+  --tag-background: ${alpha(p.str, 0.14)};
+  --tag-background-hover: ${alpha(p.str, 0.24)};
+  --tag-border-color: ${alpha(p.str, 0.25)};
+  --tag-border-color-hover: ${alpha(p.str, 0.4)};
 
-  --list-marker-color: ${p.num};
-  --list-marker-color-hover: ${p.fn};
-  --list-marker-color-collapsed: ${p.kw};
+  --list-marker-color: ${p.title};
+  --list-marker-color-hover: ${accentHover};
+  --list-marker-color-collapsed: ${accentHover};
 
-  --blockquote-border-color: ${p.focus};
+  --blockquote-border-color: ${p.str};
   --hr-color: ${p.border};
 
   --table-border-color: ${p.border};
@@ -265,7 +278,7 @@ ${headings.map((colour, i) => `  --h${i + 1}-color: ${colour};`).join('\n')}
   --table-header-color: ${p.fg};
   --table-row-background-hover: ${p.hover};
   --table-selection: ${alpha(p.sel, 0.6)};
-  --table-selection-border-color: ${p.focus};
+  --table-selection-border-color: ${p.title};
   --bases-table-header-background: ${p.side};
   --bases-table-header-background-hover: ${p.hover};
   --bases-table-group-background: ${p.side};
@@ -274,22 +287,22 @@ ${headings.map((colour, i) => `  --h${i + 1}-color: ${colour};`).join('\n')}
   --text-error: ${p.err};
   --text-warning: ${p.warn};
   --text-success: ${p.add};
-  --background-modifier-error: ${errFill};
+  --background-modifier-error: ${p.err};
   --background-modifier-error-hover: ${errFillHover};
   --background-modifier-error-rgb: ${rgbTriplet(p.err)};
-  --background-modifier-warning: ${warnFill};
+  --background-modifier-warning: ${p.warn};
   --background-modifier-warning-hover: ${warnFillHover};
-  --background-modifier-success: ${addFill};
+  --background-modifier-success: ${p.add};
   --background-modifier-success-rgb: ${rgbTriplet(p.add)};
 
   /* Graph view */
   --graph-text: ${p.fg};
   --graph-line: ${p.border};
   --graph-node: ${p.muted};
-  --graph-node-focused: ${p.accent};
-  --graph-node-tag: ${p.kw};
+  --graph-node-focused: ${p.title};
+  --graph-node-tag: ${p.str};
   --graph-node-unresolved: ${p.dim};
-  --graph-node-attachment: ${p.str};
+  --graph-node-attachment: ${p.kw};
 
   /* Scrollbars */
   --scrollbar-bg: transparent;
@@ -322,6 +335,17 @@ ${headings.map((colour, i) => `  --h${i + 1}-color: ${colour};`).join('\n')}
 .theme-dark .cm-s-obsidian .HyperMD-codeblock .cm-comment,
 .theme-dark .cm-s-obsidian .HyperMD-codeblock .cm-keyword {
   font-style: italic;
+}
+
+/* Dark thumb on light lilac active toggles */
+.theme-dark .checkbox-container.is-enabled {
+  --toggle-thumb-color: ${p.side};
+}
+
+/* Dark icon on pastel red window close button hover (Obsidian hardcodes #fff) */
+.theme-dark .titlebar-button.mod-close:hover .svg-icon {
+  fill: ${p.side};
+  stroke: ${p.side};
 }
 `;
 }

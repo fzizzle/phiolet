@@ -69,7 +69,7 @@ export function palette(v) {
     fn: oklch(0.865, 0.17, 300),   // functions: pale lilac
     str: oklch(0.755, 0.19, 275),  // strings: indigo
     type: oklch(0.915, 0.12, 212), // types: sky blue
-    num: oklch(0.78, 0.23, 320),   // numbers, constants, decorators: vivid purple
+    num: oklch(0.91, 0.07, 135),   // numbers, constants, decorators: pale tea green, the one code colour that is not blue or purple
   };
   return {
     // backgrounds, darkest to lightest
@@ -91,14 +91,14 @@ export function palette(v) {
     ...code,
     title: code.fn,   // titles and headings: the default purple, the same lilac as functions
 
-    // red, amber and green appear only as status colours
+    // red, amber and the strong green appear only as status colours
     err: '#ffb5ab',
     warn: '#ffe4a2',
     add: oklch(0.89, 0.16, 148),
     mod: code.str,
 
     // interface accents
-    accent: code.num,                    // cursor, active tab marker
+    accent: code.fn,                     // cursor, active tab marker: the default purple
     focus: oklch(0.66, 0.13, HUE),       // focus rings
     button: oklch(0.49, 0.1, HUE),       // buttons and badges: the Ultra Violet swatch
     buttonHover: oklch(0.54, 0.11, HUE),
@@ -106,15 +106,15 @@ export function palette(v) {
 }
 
 /**
- * The 16 terminal colours. Blue, magenta and cyan are the three main code colours:
- * keywords, functions (the default purple) and strings.
+ * The 16 terminal colours. Magenta, blue and cyan are the three main code colours:
+ * functions (the default purple), strings and keywords.
  */
 export function ansi(p) {
   const lighter = (c) => mix(c, '#ffffff', 0.3);
   return {
     black: p.border, red: p.err, green: p.add, yellow: p.warn,
-    blue: p.kw, magenta: p.fn, cyan: p.str, white: p.punct,
+    blue: p.str, magenta: p.fn, cyan: p.kw, white: p.punct,
     brightBlack: p.dim, brightRed: lighter(p.err), brightGreen: lighter(p.add), brightYellow: lighter(p.warn),
-    brightBlue: lighter(p.kw), brightMagenta: lighter(p.fn), brightCyan: lighter(p.str), brightWhite: p.fg,
+    brightBlue: lighter(p.str), brightMagenta: lighter(p.fn), brightCyan: lighter(p.kw), brightWhite: p.fg,
   };
 }
