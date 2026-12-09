@@ -4,11 +4,17 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { VARIANTS, palette, ansi, alpha, mix } from './palette.mjs';
+import { VARIANTS, DAY_VARIANTS, palette, dayPalette, ansi, alpha, mix } from './palette.mjs';
 import { buildObsidian } from './obsidian.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NONE = '#00000000';
+
+/** Every theme: the five dark levels, then the light ones. */
+const THEMES = [
+  ...VARIANTS.map((v) => ({ ...v, appearance: 'dark', p: palette(v) })),
+  ...DAY_VARIANTS.map((v) => ({ ...v, appearance: 'light', p: dayPalette(v) })),
+];
 
 function write(path, data) {
   const file = join(ROOT, path);
@@ -32,6 +38,7 @@ function zedStyle(p) {
     terminal[`terminal.ansi.dim_${name}`] = dimmed(a[name]);
   }
   const player = (c) => ({ cursor: c, background: c, selection: alpha(c, 0.24) });
+  const pop = p.pop ?? p.side, row = p.selSoft ?? p.hi;
 
   return {
     accents: [p.kw, p.fn, p.type, p.str, p.num],
@@ -47,17 +54,17 @@ function zedStyle(p) {
 
     background: p.side,
     'surface.background': p.side,
-    'elevated_surface.background': p.side,
+    'elevated_surface.background': pop,
     'element.background': p.hi,
     'element.hover': p.active,
     'element.active': p.border,
-    'element.selected': p.active,
+    'element.selected': p.light ? row : p.active,
     'element.disabled': p.hover,
     'drop_target.background': alpha(p.focus, 0.3),
     'ghost_element.background': NONE,
     'ghost_element.hover': p.hover,
     'ghost_element.active': p.active,
-    'ghost_element.selected': p.hi,
+    'ghost_element.selected': row,
     'ghost_element.disabled': NONE,
 
     text: p.fg,
@@ -78,7 +85,11 @@ function zedStyle(p) {
     'tab_bar.background': p.side,
     'tab.inactive_background': p.side,
     'tab.active_background': p.bg,
-    'search.match_background': alpha(p.warn, 0.26),
+    // Zed has no text colour for a highlight. It lightens text on a dark highlight by itself
+    // (the editor setting minimum_contrast_for_highlights), which the light themes rely on.
+    ...(p.light
+      ? { 'search.match_background': p.find, 'search.active_match_background': p.findCur }
+      : { 'search.match_background': alpha(p.warn, 0.26) }),
     'panel.background': p.side,
     'panel.focused_border': p.focus,
     'panel.indent_guide': alpha(p.border, 0.7),
@@ -98,15 +109,15 @@ function zedStyle(p) {
     'editor.subheader.background': p.side,
     'editor.active_line.background': p.hi,
     'editor.highlighted_line.background': p.hi,
-    'editor.line_number': p.muted,
+    'editor.line_number': p.lineNo ?? p.muted,
     'editor.active_line_number': p.fg,
     'editor.invisible': alpha(p.muted, 0.35),
     'editor.wrap_guide': alpha(p.border, 0.6),
     'editor.active_wrap_guide': p.border,
     'editor.indent_guide': alpha(p.border, 0.7),
     'editor.indent_guide_active': alpha(p.muted, 0.5),
-    'editor.document_highlight.read_background': alpha(p.sel, 0.5),
-    'editor.document_highlight.write_background': alpha(p.sel, 0.75),
+    'editor.document_highlight.read_background': p.word ?? alpha(p.sel, 0.5),
+    'editor.document_highlight.write_background': p.wordStrong ?? alpha(p.sel, 0.75),
     'editor.document_highlight.bracket_background': alpha(p.focus, 0.3),
 
     'terminal.background': p.side,
@@ -191,7 +202,7 @@ write('themes/phiolet.json', {
   $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
   name: 'Phiolet',
   author: 'fzizzle',
-  themes: VARIANTS.map((v) => ({ name: v.name, appearance: 'dark', style: zedStyle(palette(v)) })),
+  themes: THEMES.map((t) => ({ name: t.name, appearance: t.appearance, style: zedStyle(t.p) })),
 });
 
 /* ------------------------------------------------------------ VS Code */
@@ -199,6 +210,11 @@ write('themes/phiolet.json', {
 function vscodeColors(p) {
   const a = ansi(p);
   const white = '#ffffff';
+  const pop = p.pop ?? p.side, row = p.selSoft ?? p.hi;
+  // VS Code recolours the text of search matches and matching brackets, but not of a selection
+  // (editor.selectionForeground only works in high-contrast themes) or of same-word highlights.
+  // So in the light themes the first two are dark with white text and the others stay pale.
+  const sel = p.selSoft ?? p.sel;
   return {
     focusBorder: p.focus,
     foreground: p.fg,
@@ -206,8 +222,8 @@ function vscodeColors(p) {
     descriptionForeground: p.muted,
     errorForeground: p.err,
     'icon.foreground': p.punct,
-    'selection.background': p.sel,
-    'widget.shadow': '#00000066',
+    'selection.background': sel,
+    'widget.shadow': p.light ? '#28285a24' : '#00000066',
     'sash.hoverBorder': p.focus,
 
     'textLink.foreground': p.kw,
@@ -229,7 +245,7 @@ function vscodeColors(p) {
     'checkbox.border': p.border,
     'checkbox.foreground': p.fg,
 
-    'input.background': p.side,
+    'input.background': pop,
     'input.foreground': p.fg,
     'input.border': p.border,
     'input.placeholderForeground': p.dim,
@@ -242,10 +258,10 @@ function vscodeColors(p) {
     'inputValidation.warningBorder': p.warn,
     'inputValidation.infoBackground': p.side,
     'inputValidation.infoBorder': p.kw,
-    'dropdown.background': p.side,
+    'dropdown.background': pop,
     'dropdown.foreground': p.fg,
     'dropdown.border': p.border,
-    'dropdown.listBackground': p.side,
+    'dropdown.listBackground': pop,
 
     'badge.background': p.button,
     'badge.foreground': white,
@@ -256,19 +272,19 @@ function vscodeColors(p) {
     'scrollbarSlider.hoverBackground': alpha(p.muted, 0.35),
     'scrollbarSlider.activeBackground': alpha(p.muted, 0.5),
 
-    'list.activeSelectionBackground': p.hi,
+    'list.activeSelectionBackground': row,
     'list.activeSelectionForeground': p.fg,
-    'list.inactiveSelectionBackground': p.hi,
+    'list.inactiveSelectionBackground': row,
     'list.inactiveSelectionForeground': p.fg,
     'list.hoverBackground': p.hover,
     'list.hoverForeground': p.fg,
-    'list.focusBackground': p.hi,
+    'list.focusBackground': row,
     'list.focusForeground': p.fg,
     'list.focusOutline': p.focus,
     'list.highlightForeground': p.kw,
     'list.errorForeground': p.err,
     'list.warningForeground': p.warn,
-    'list.dropBackground': alpha(p.sel, 0.6),
+    'list.dropBackground': alpha(sel, 0.6),
     'tree.indentGuidesStroke': p.border,
 
     'activityBar.background': p.side,
@@ -305,19 +321,27 @@ function vscodeColors(p) {
 
     'editor.background': p.bg,
     'editor.foreground': p.fg,
-    'editorLineNumber.foreground': p.muted,
+    'editorLineNumber.foreground': p.lineNo ?? p.muted,
     'editorLineNumber.activeForeground': p.fg,
     'editorCursor.foreground': p.accent,
-    'editor.selectionBackground': p.sel,
-    'editor.inactiveSelectionBackground': alpha(p.sel, 0.6),
-    'editor.selectionHighlightBackground': alpha(p.sel, 0.5),
-    'editor.wordHighlightBackground': alpha(p.sel, 0.5),
-    'editor.wordHighlightStrongBackground': alpha(p.sel, 0.75),
-    'editor.findMatchBackground': alpha(p.warn, 0.4),
-    'editor.findMatchBorder': alpha(p.warn, 0.7),
-    'editor.findMatchHighlightBackground': alpha(p.warn, 0.26),
-    'editor.findRangeHighlightBackground': alpha(p.sel, 0.3),
-    'editor.hoverHighlightBackground': alpha(p.sel, 0.4),
+    'editor.selectionBackground': sel,
+    'editor.inactiveSelectionBackground': alpha(sel, 0.6),
+    'editor.selectionHighlightBackground': p.word ?? alpha(p.sel, 0.5),
+    'editor.wordHighlightBackground': p.word ?? alpha(p.sel, 0.5),
+    'editor.wordHighlightStrongBackground': p.wordStrong ?? alpha(p.sel, 0.75),
+    ...(p.light ? {
+      'editor.findMatchBackground': p.findCur,
+      'editor.findMatchForeground': p.onDark,
+      'editor.findMatchBorder': p.findRing,
+      'editor.findMatchHighlightBackground': p.find,
+      'editor.findMatchHighlightForeground': p.onDark,
+    } : {
+      'editor.findMatchBackground': alpha(p.warn, 0.4),
+      'editor.findMatchBorder': alpha(p.warn, 0.7),
+      'editor.findMatchHighlightBackground': alpha(p.warn, 0.26),
+    }),
+    'editor.findRangeHighlightBackground': alpha(p.word ?? p.sel, p.light ? 0.6 : 0.3),
+    'editor.hoverHighlightBackground': p.word ?? alpha(p.sel, 0.4),
     'editor.lineHighlightBackground': p.hi,
     'editor.lineHighlightBorder': NONE,
     'editor.rangeHighlightBackground': alpha(p.hi, 0.6),
@@ -327,8 +351,14 @@ function vscodeColors(p) {
     'editorIndentGuide.activeBackground1': alpha(p.muted, 0.5),
     'editorRuler.foreground': p.border,
     'editorCodeLens.foreground': p.dim,
-    'editorBracketMatch.background': alpha(p.sel, 0.6),
-    'editorBracketMatch.border': alpha(p.focus, 0.8),
+    ...(p.light ? {
+      'editorBracketMatch.background': p.focus,
+      'editorBracketMatch.foreground': p.onDark,
+      'editorBracketMatch.border': NONE,
+    } : {
+      'editorBracketMatch.background': alpha(p.sel, 0.6),
+      'editorBracketMatch.border': alpha(p.focus, 0.8),
+    }),
     'editorBracketHighlight.foreground1': p.kw,
     'editorBracketHighlight.foreground2': p.fn,
     'editorBracketHighlight.foreground3': p.type,
@@ -340,7 +370,7 @@ function vscodeColors(p) {
     'editorOverviewRuler.errorForeground': p.err,
     'editorOverviewRuler.warningForeground': p.warn,
     'editorOverviewRuler.infoForeground': p.kw,
-    'editorOverviewRuler.findMatchForeground': alpha(p.warn, 0.7),
+    'editorOverviewRuler.findMatchForeground': p.find ?? alpha(p.warn, 0.7),
     'editorOverviewRuler.addedForeground': p.add,
     'editorOverviewRuler.modifiedForeground': p.mod,
     'editorOverviewRuler.deletedForeground': p.err,
@@ -356,16 +386,16 @@ function vscodeColors(p) {
     'editorInlayHint.foreground': p.muted,
     'editorInlayHint.background': alpha(p.hi, 0.8),
     'editorGhostText.foreground': p.dim,
-    'editorWidget.background': p.side,
+    'editorWidget.background': pop,
     'editorWidget.foreground': p.fg,
     'editorWidget.border': p.border,
-    'editorSuggestWidget.background': p.side,
+    'editorSuggestWidget.background': pop,
     'editorSuggestWidget.border': p.border,
     'editorSuggestWidget.foreground': p.fg,
-    'editorSuggestWidget.selectedBackground': p.hi,
+    'editorSuggestWidget.selectedBackground': row,
     'editorSuggestWidget.highlightForeground': p.kw,
     'editorSuggestWidget.focusHighlightForeground': p.kw,
-    'editorHoverWidget.background': p.side,
+    'editorHoverWidget.background': pop,
     'editorHoverWidget.border': p.border,
     'editorStickyScroll.background': p.bg,
     'editorStickyScrollHover.background': p.hi,
@@ -383,11 +413,11 @@ function vscodeColors(p) {
     'peekViewTitle.background': p.side,
     'peekViewTitleLabel.foreground': p.fg,
     'peekViewTitleDescription.foreground': p.muted,
-    'peekViewResult.selectionBackground': p.hi,
+    'peekViewResult.selectionBackground': row,
     'peekViewResult.fileForeground': p.fg,
     'peekViewResult.lineForeground': p.muted,
-    'peekViewEditor.matchHighlightBackground': alpha(p.warn, 0.26),
-    'peekViewResult.matchHighlightBackground': alpha(p.warn, 0.26),
+    'peekViewEditor.matchHighlightBackground': alpha(p.find ?? p.warn, p.light ? 0.3 : 0.26),
+    'peekViewResult.matchHighlightBackground': alpha(p.find ?? p.warn, p.light ? 0.3 : 0.26),
 
     'merge.currentHeaderBackground': alpha(p.add, 0.3),
     'merge.currentContentBackground': alpha(p.add, 0.12),
@@ -421,9 +451,9 @@ function vscodeColors(p) {
     'titleBar.inactiveForeground': p.muted,
     'titleBar.border': p.border,
 
-    'menu.background': p.side,
+    'menu.background': pop,
     'menu.foreground': p.fg,
-    'menu.selectionBackground': p.hi,
+    'menu.selectionBackground': row,
     'menu.selectionForeground': p.fg,
     'menu.separatorBackground': p.border,
     'menu.border': p.border,
@@ -431,15 +461,15 @@ function vscodeColors(p) {
 
     'commandCenter.background': p.bg,
     'commandCenter.border': p.border,
-    'quickInput.background': p.side,
+    'quickInput.background': pop,
     'quickInput.foreground': p.fg,
-    'quickInputList.focusBackground': p.hi,
+    'quickInputList.focusBackground': row,
     'quickInputList.focusForeground': p.fg,
     'quickInputTitle.background': p.side,
     'pickerGroup.foreground': p.kw,
     'pickerGroup.border': p.border,
 
-    'notifications.background': p.side,
+    'notifications.background': pop,
     'notifications.foreground': p.fg,
     'notifications.border': p.border,
     'notificationCenterHeader.background': p.side,
@@ -452,7 +482,7 @@ function vscodeColors(p) {
     'breadcrumb.foreground': p.muted,
     'breadcrumb.focusForeground': p.fg,
     'breadcrumb.activeSelectionForeground': p.fg,
-    'breadcrumbPicker.background': p.side,
+    'breadcrumbPicker.background': pop,
 
     'gitDecoration.addedResourceForeground': p.add,
     'gitDecoration.untrackedResourceForeground': p.add,
@@ -467,6 +497,7 @@ function vscodeColors(p) {
     'terminal.background': p.side,
     'terminal.foreground': p.fg,
     'terminal.selectionBackground': p.sel,
+    ...(p.light ? { 'terminal.selectionForeground': p.onDark } : {}),
     'terminalCursor.foreground': p.accent,
     'terminal.ansiBlack': a.black,
     'terminal.ansiRed': a.red,
@@ -487,7 +518,7 @@ function vscodeColors(p) {
 
     'minimap.background': p.bg,
     'minimap.selectionHighlight': p.sel,
-    'minimap.findMatchHighlight': alpha(p.warn, 0.6),
+    'minimap.findMatchHighlight': p.find ?? alpha(p.warn, 0.6),
     'minimap.errorHighlight': p.err,
     'minimap.warningHighlight': p.warn,
     'minimapGutter.addedBackground': p.add,
@@ -605,12 +636,11 @@ function vscodeSemantic(p) {
   };
 }
 
-for (const v of VARIANTS) {
-  const p = palette(v);
-  write(`vscode/themes/${v.id}-color-theme.json`, {
+for (const { id, name, appearance, p } of THEMES) {
+  write(`vscode/themes/${id}-color-theme.json`, {
     $schema: 'vscode://schemas/color-theme',
-    name: v.name,
-    type: 'dark',
+    name,
+    type: appearance,
     semanticHighlighting: true,
     colors: vscodeColors(p),
     tokenColors: vscodeTokens(p),
@@ -621,16 +651,16 @@ for (const v of VARIANTS) {
 write('vscode/package.json', {
   name: 'phiolet',
   displayName: 'Phiolet',
-  description: 'A high-contrast dark theme in blues and purples, with five background darkness levels.',
+  description: 'A high-contrast theme in blues and purples: five dark background levels and two light themes.',
   version: '0.1.0',
   publisher: 'fzizzle',
   license: 'MIT',
   repository: { type: 'git', url: 'https://github.com/fzizzle/phiolet' },
   engines: { vscode: '^1.75.0' },
   categories: ['Themes'],
-  keywords: ['theme', 'dark', 'high contrast', 'purple', 'blue', 'violet', 'italic'],
+  keywords: ['theme', 'dark', 'light', 'high contrast', 'purple', 'blue', 'violet', 'italic'],
   contributes: {
-    themes: VARIANTS.map((v) => ({ label: v.name, uiTheme: 'vs-dark', path: `./themes/${v.id}-color-theme.json` })),
+    themes: THEMES.map((t) => ({ label: t.name, uiTheme: t.appearance === 'light' ? 'vs' : 'vs-dark', path: `./themes/${t.id}-color-theme.json` })),
   },
 });
 

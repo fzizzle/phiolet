@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { VARIANTS } from './palette.mjs';
+import { VARIANTS, DAY_VARIANTS } from './palette.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TMP = join(ROOT, '.preview');
@@ -175,6 +175,7 @@ body { width: ${WIDTH}px; background: ${c['sideBar.background']}; color: ${c.for
 .ln.cur .no { color: ${c['editorLineNumber.activeForeground']}; }
 .sel { background: ${c['editor.selectionBackground']}; border-radius: 2px; }
 .find { background: ${c['editor.findMatchHighlightBackground']}; box-shadow: 0 0 0 1px ${c['editor.findMatchBorder']}; border-radius: 2px; }
+${c['editor.findMatchHighlightForeground'] ? `.find span { color: ${c['editor.findMatchHighlightForeground']} !important; }` : ''}
 .err { text-decoration: underline wavy ${c['editorError.foreground']}; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .diag { color: ${c['editorError.foreground']}; font-style: italic; margin-left: 2.5em; }
 .caret { display: inline-block; width: 0; height: 0; position: relative; }
@@ -251,7 +252,7 @@ body { width: ${WIDTH}px; background: ${c['editor.background']}; font: 14px/1.4 
     `<div class="card"><span class="sample" style="color:${colour}${italic ? ';font-style:italic' : ''}">${esc(sample)}</span><span class="role">${role}</span><span class="hex">${colour}</span></div>`).join('')}</div></body></html>`;
 }
 
-const themes = VARIANTS.map((v) => JSON.parse(readFileSync(join(ROOT, `vscode/themes/${v.id}-color-theme.json`), 'utf8')));
+const themes = [...VARIANTS, ...DAY_VARIANTS].map((v) => JSON.parse(readFileSync(join(ROOT, `vscode/themes/${v.id}-color-theme.json`), 'utf8')));
 const highlighter = await createHighlighter({ themes, langs: Object.keys(SAMPLES) });
 
 for (const v of VARIANTS) {
@@ -263,3 +264,8 @@ for (const v of VARIANTS) {
 const between = VARIANTS.find((v) => v.id === 'phiolet-between');
 screenshot(page(highlighter, between, 'typescript', false), 'typescript', join(ROOT, 'assets', 'phiolet-between-typescript.png'), HEIGHT);
 screenshot(palettePage(between), 'palette', join(ROOT, 'assets', 'palette.png'), 360);
+
+// the light themes: Python for each, and TypeScript and the colour cards for Phiolet Day
+for (const v of DAY_VARIANTS) screenshot(page(highlighter, v, 'python', false), v.id, join(ROOT, 'assets', `${v.id}.png`), HEIGHT);
+screenshot(page(highlighter, DAY_VARIANTS[0], 'typescript', false), 'day-typescript', join(ROOT, 'assets', 'phiolet-day-typescript.png'), HEIGHT);
+screenshot(palettePage(DAY_VARIANTS[0]), 'day-palette', join(ROOT, 'assets', 'palette-day.png'), 360);

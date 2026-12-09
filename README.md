@@ -2,7 +2,7 @@
 
 # Phiolet
 
-Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples on white plain text, with one pale tea green for numbers and constants. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels.
+Phiolet is a high-contrast dark theme for Zed, VS Code, Obsidian and T3 Code. Code is coloured in blues and purples on white plain text, with one pale tea green for numbers and constants. The background is a gray with a little ultraviolet in it, and it comes in five darkness levels. Zed and VS Code also get two light themes, [Phiolet Day](#phiolet-day).
 
 ![A scan line sweeps across an editor and steps the background through five darkness levels, from Deep to Lighter.](assets/darkness.webp)
 
@@ -38,6 +38,45 @@ The contrast column gives the WCAG contrast ratio against the editor background,
 | Strings | `#98a8ff` | 8.0 to 6.1 |
 | Types | `#abf0ff` | 14.3 to 10.9 |
 | Numbers, constants, decorators | `#ceecbe` | 14.0 to 10.7 |
+
+## Phiolet Day
+
+Phiolet Day is the light version, for Zed and VS Code. It comes in two backgrounds: Phiolet Day is a pale lilac-gray, and Phiolet Day Haze has a stronger lilac tint and less glare.
+
+![Python in Phiolet Day.](assets/phiolet-day.png)
+
+| Theme | Editor | Sidebar and panels | Current line |
+|---|---|---|---|
+| Phiolet Day | `#eeeff8` | `#e6e7f1` | `#e2e3f0` |
+| Phiolet Day Haze | `#e4e5f4` | `#dbdded` | `#d7d9ed` |
+
+The roles of blue and purple are swapped against the dark themes: keywords are violet and functions are blue. Near-black text covers most of a light page, so the purple sits on the most frequent coloured word.
+
+![Twelve colour cards for Phiolet Day.](assets/palette-day.png)
+
+| Role | Colour | Contrast, Day and Haze |
+|---|---|---|
+| Plain text | `#141423` | 15.9 and 14.6 |
+| Punctuation | `#3d3a51` | 9.5 and 8.7 |
+| Comments | `#626079` | 5.3 and 4.8 |
+| Keywords, titles and headings | `#6f00c2` | 7.5 and 6.8 |
+| Functions | `#0056aa` | 6.3 and 5.8 |
+| Strings | `#4f45db` | 5.7 and 5.2 |
+| Types | `#056070` | 6.3 and 5.8 |
+| Numbers, constants, decorators | `#2a5e1e` | 6.7 and 6.2 |
+
+Search matches are teal with white text, and the current match is a darker teal. A highlight can only be dark where the editor recolours the text on it, and the two editors differ:
+
+- **VS Code** recolours the text of search matches and matching brackets, but not of a selection, so the selection there is a pale lilac with the code colours kept.
+- **Zed** has no text colour for highlights in a theme. It lightens text that sits on a dark highlight by itself (the editor setting `minimum_contrast_for_highlights`), so the selection there is a deep violet.
+
+<details>
+<summary>More Phiolet Day screenshots</summary>
+
+![TypeScript in Phiolet Day.](assets/phiolet-day-typescript.png)
+![Python in Phiolet Day Haze.](assets/phiolet-day-haze.png)
+
+</details>
 
 ## Screenshots
 
@@ -112,7 +151,7 @@ Phiolet is not yet in the Zed extension list, the VS Code Marketplace or Obsidia
 
 ### Obsidian
 
-The Obsidian theme is dark only. Each darkness level is its own theme, so no plugin is needed to switch between them.
+The Obsidian theme is dark only; Phiolet Day is not available for it yet. Each darkness level is its own theme, so no plugin is needed to switch between them.
 
 1. Clone the repository and copy the five theme folders into your vault's theme folder. Set `VAULT` to the path of your vault first.
 
@@ -129,7 +168,7 @@ A CSS snippet that sets colours takes priority over the theme. Turn such snippet
 
 ### T3 Code
 
-The T3 Code themes colour the app, its links and the code blocks in chat. T3 Code has no setting for links or for syntax colours, so the themes recolour those with CSS that relies on the app's internal names. An update to T3 Code can break that part. The diff panel keeps T3 Code's own syntax colours.
+The T3 Code themes are dark only. They colour the app, its links and the code blocks in chat. T3 Code has no setting for links or for syntax colours, so the themes recolour those with CSS that relies on the app's internal names. An update to T3 Code can break that part. The diff panel keeps T3 Code's own syntax colours.
 
 1. Clone the repository and run the installer, which copies the five theme files into `~/.t3/userdata/themes`:
 
@@ -142,7 +181,7 @@ The T3 Code themes colour the app, its links and the code blocks in chat. T3 Cod
 
 ## Build
 
-The Zed, VS Code and Obsidian theme files are generated from one palette, [`scripts/palette.mjs`](scripts/palette.mjs). Edit the palette, then regenerate the files:
+The Zed, VS Code and Obsidian theme files are generated from [`scripts/palette.mjs`](scripts/palette.mjs), which holds one palette for the dark themes and one for the light themes. Edit the palette, then regenerate the files:
 
 ```sh
 node scripts/build.mjs       # themes/, vscode/ and obsidian/

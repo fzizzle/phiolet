@@ -3,5 +3,5 @@ name = "Phiolet"
 version = "0.1.0"
 schema_version = 1
 authors = ["fzizzle"]
-description = "A high-contrast dark theme in blues and purples, with five background darkness levels."
+description = "A high-contrast theme in blues and purples: five dark background levels and two light themes."
 repository = "https://github.com/fzizzle/phiolet"

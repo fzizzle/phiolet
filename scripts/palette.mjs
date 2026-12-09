@@ -106,10 +106,94 @@ export function palette(v) {
 }
 
 /**
+ * The light themes, "Phiolet Day". The background is the same blue-lilac hue as the dark levels,
+ * at high lightness. L is OKLCH lightness and C is chroma, used as it is.
+ */
+export const DAY_VARIANTS = [
+  { id: 'phiolet-day', name: 'Phiolet Day', short: 'Day', L: 0.955, C: 0.012 },
+  { id: 'phiolet-day-haze', name: 'Phiolet Day Haze', short: 'Haze', L: 0.925, C: 0.02 },
+];
+
+/**
+ * Every colour of one light theme. It has the keys of `palette` plus a few that only the light
+ * themes need, which the builders read when `light` is set.
+ *
+ * The roles of blue and purple are swapped against the dark themes: keywords are violet and
+ * functions are blue. Near-black text covers most of a light page, so the purple has to sit on
+ * the most frequent coloured token for the theme to read as purple.
+ */
+export function dayPalette(v) {
+  const violet = (dL, k) => oklch(v.L + dL, k * v.C, HUE);
+  const tinted = (L) => oklch(L, 0.04, 290); // violet-gray, for secondary text
+  const code = {
+    kw: oklch(0.45, 0.25, 300),  // keywords: violet, the purple of the light themes
+    fn: oklch(0.46, 0.19, 255),  // functions: blue
+    str: oklch(0.5, 0.22, 278),  // strings: indigo
+    type: oklch(0.45, 0.1, 215), // types: teal
+    num: oklch(0.43, 0.11, 140), // numbers, constants, decorators: green
+  };
+  return {
+    light: true,
+
+    // backgrounds, lightest to darkest
+    pop: oklch(0.99, 0.003, HUE), // popups, menus, inputs
+    bg: violet(0, 1),             // editor
+    side: violet(-0.025, 1.15),   // sidebar, tab bar, panels, status bar
+    hi: violet(-0.035, 1.4),      // current line
+    hover: violet(-0.05, 1.4),
+    active: violet(-0.07, 1.5),
+    border: violet(-0.1, 1.5),
+
+    // highlights. Where the editor can recolour the text, a highlight is dark with white text.
+    sel: oklch(0.43, 0.13, HUE),             // text selection, where the editor lightens the text on it
+    selSoft: oklch(v.L - 0.105, 0.075, HUE), // selection where it cannot, and selected rows
+    word: oklch(v.L - 0.06, 0.04, HUE),      // other occurrences of a word
+    wordStrong: oklch(v.L - 0.09, 0.055, HUE),
+    find: oklch(0.5, 0.085, 200),            // search matches: teal
+    findCur: oklch(0.34, 0.07, 205),         // the current search match
+    findRing: oklch(0.7, 0.12, 195),
+    onDark: '#ffffff',                       // text on sel, find, findCur, focus and button
+
+    // text: near-black, then violet-grays
+    fg: oklch(0.2, 0.03, HUE),
+    punct: oklch(0.36, 0.04, 290), // punctuation, operators
+    comment: tinted(0.5),
+    muted: tinted(0.5),            // inactive labels
+    lineNo: tinted(0.64),          // line numbers
+    dim: tinted(0.64),             // placeholders, disabled
+
+    ...code,
+    title: code.kw, // titles and headings: purple, as in the dark themes
+
+    // red, amber and the strong green appear only as status colours
+    err: oklch(0.5, 0.2, 25),
+    warn: oklch(0.5, 0.12, 70),
+    add: oklch(0.5, 0.15, 148),
+    mod: code.str,
+
+    // interface accents
+    accent: code.kw,                // cursor, active tab marker
+    focus: oklch(0.55, 0.16, HUE),  // focus rings
+    button: oklch(0.49, 0.1, HUE),  // buttons and badges: the Ultra Violet swatch, as in the dark themes
+    buttonHover: oklch(0.44, 0.1, HUE),
+  };
+}
+
+/**
  * The 16 terminal colours. Magenta, blue and cyan are the three main code colours:
  * functions (the default purple), strings and keywords.
  */
 export function ansi(p) {
+  if (p.light) {
+    // on a light background the bright colours are the darker ones, and "white" is a gray that stays readable
+    const deeper = (c) => mix(c, p.fg, 0.3);
+    return {
+      black: p.fg, red: p.err, green: p.add, yellow: p.warn,
+      blue: p.str, magenta: p.kw, cyan: p.fn, white: p.muted,
+      brightBlack: p.dim, brightRed: deeper(p.err), brightGreen: deeper(p.add), brightYellow: deeper(p.warn),
+      brightBlue: deeper(p.str), brightMagenta: deeper(p.kw), brightCyan: deeper(p.fn), brightWhite: p.punct,
+    };
+  }
   const lighter = (c) => mix(c, '#ffffff', 0.3);
   return {
     black: p.border, red: p.err, green: p.add, yellow: p.warn,
