@@ -126,9 +126,9 @@ export function dayPalette(v) {
   const violet = (dL, k) => oklch(v.L + dL, k * v.C, HUE);
   const tinted = (L) => oklch(L, 0.04, 290); // violet-gray, for secondary text
   const code = {
-    kw: oklch(0.45, 0.25, 300),  // keywords: violet, the purple of the light themes
+    kw: oklch(0.55, 0.18, 288),  // keywords: a pastel blue-violet, the purple of the light themes
     fn: oklch(0.46, 0.19, 255),  // functions: blue
-    str: oklch(0.5, 0.22, 278),  // strings: indigo
+    str: oklch(0.52, 0.21, 268), // strings: indigo, kept bluer than the keywords
     type: oklch(0.45, 0.1, 215), // types: teal
     num: oklch(0.43, 0.11, 140), // numbers, constants, decorators: green
   };
@@ -169,7 +169,7 @@ export function dayPalette(v) {
     err: oklch(0.5, 0.2, 25),
     warn: oklch(0.5, 0.12, 70),
     add: oklch(0.5, 0.15, 148),
-    mod: code.str,
+    mod: code.kw, // modified files and lines: the purple, not the indigo of strings as in the dark themes
 
     // interface accents
     accent: code.kw,                // cursor, active tab marker

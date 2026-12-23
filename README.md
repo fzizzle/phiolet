@@ -50,7 +50,7 @@ Phiolet Day is the light version, for Zed and VS Code. It comes in two backgroun
 | Phiolet Day | `#eeeff8` | `#e6e7f1` | `#e2e3f0` |
 | Phiolet Day Haze | `#e4e5f4` | `#dbdded` | `#d7d9ed` |
 
-The roles of blue and purple are swapped against the dark themes: keywords are violet and functions are blue. Near-black text covers most of a light page, so the purple sits on the most frequent coloured word.
+The roles of blue and purple are swapped against the dark themes: keywords are a pastel blue-violet and functions are blue. Near-black text covers most of a light page, so the purple sits on the most frequent coloured word.
 
 ![Twelve colour cards for Phiolet Day.](assets/palette-day.png)
 
@@ -59,9 +59,9 @@ The roles of blue and purple are swapped against the dark themes: keywords are v
 | Plain text | `#141423` | 15.9 and 14.6 |
 | Punctuation | `#3d3a51` | 9.5 and 8.7 |
 | Comments | `#626079` | 5.3 and 4.8 |
-| Keywords, titles and headings | `#6f00c2` | 7.5 and 6.8 |
+| Keywords, titles and headings | `#7058d2` | 4.6 and 4.2 |
 | Functions | `#0056aa` | 6.3 and 5.8 |
-| Strings | `#4f45db` | 5.7 and 5.2 |
+| Strings | `#3757df` | 5.1 and 4.7 |
 | Types | `#056070` | 6.3 and 5.8 |
 | Numbers, constants, decorators | `#2a5e1e` | 6.7 and 6.2 |
 
