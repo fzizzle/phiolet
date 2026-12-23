@@ -1,4 +1,8 @@
-<img src="assets/icon.svg" alt="The Phiolet logo: Ph in lavender on slanted bands of the five backgrounds." width="128">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/wordmark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo/wordmark-day.svg">
+  <img src="assets/logo/wordmark-day.svg" alt="The Phiolet logo: the name with a rainbow P in green, cyan, blue, indigo and violet." width="320">
+</picture>
 
 # Phiolet
 
