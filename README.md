@@ -275,6 +275,12 @@ The Obsidian screenshots need Obsidian installed. The script runs it without a w
 node scripts/obsidian-preview.mjs --level between obsidian/Phiolet assets/obsidian-phiolet-between.png
 ```
 
+## Website
+
+[phiolet.vercel.app](https://phiolet.vercel.app) is [`website/index.html`](website/index.html). It is a single file with no build step, and it loads nothing from other sites. The colours are written in the file itself, so a change to the palette has to be made there too.
+
+The fonts in it are cut-down copies of Young Serif, Instrument Sans and IBM Plex Mono, which is called Phiolet Mono there. They are under the SIL Open Font License, and the licence texts are in [`website/fonts/`](website/fonts).
+
 ## Licence
 
 [MIT](LICENSE)
