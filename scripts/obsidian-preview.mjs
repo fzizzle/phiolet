@@ -4,11 +4,18 @@
 //   node scripts/obsidian-preview.mjs [options] "<path to theme folder>" <output.png>
 // Options:
 //   --mode reading|live   reading view (the default) or live-preview editing
+//   --light               light mode instead of dark
+//   --level <name>        a level of Phiolet: deep, between, phiolet, light, lighter, day or haze.
+//                         Without it the theme shows its default. Day and haze turn on light mode.
+//   --size <W>x<H>        window size, 1200x760 by default. The picture has twice as many pixels.
 //   --scroll <pixels>     scroll the note down before the capture
 //   --command <id>        run an Obsidian command before the capture, for example
 //                         app:open-settings or command-palette:open
+// obsidian/screenshot.png, the small picture for the theme store, is two captures of 700x520, one
+// with --level phiolet and one with --level day, each cut to the note and scaled to 256x288.
 // The script needs Obsidian installed. Set OBSIDIAN_ELECTRON and OBSIDIAN_ASAR if the
-// Electron binary and Obsidian's app.asar are not at the paths below.
+// Electron binary and Obsidian's app.asar are not at the paths below. The vault, the settings and
+// the profile are throwaway copies in the temporary folder (TMPDIR), and nothing opens on the desktop.
 
 import { spawn } from 'node:child_process';
 import {
@@ -30,19 +37,34 @@ const SAMPLE_VAULT_SRC = join(SCRIPT_DIR, 'obsidian-vault');
 const ELECTRON_BIN = process.env.OBSIDIAN_ELECTRON || 'electron43';
 const OBSIDIAN_ASAR = process.env.OBSIDIAN_ASAR || '/usr/lib/obsidian/app.asar';
 
-const WIDTH = 1200;
-const HEIGHT = 760;
+const DEFAULT_WIDTH = 1200;
+const DEFAULT_HEIGHT = 760;
+const DEFAULT_SIZE = `${DEFAULT_WIDTH}x${DEFAULT_HEIGHT}`;
 const SCALE = 2;
 const MAIN_NOTE = 'Bar element.md';
 const VAULT_NAME = 'FEM Notes';
 
+// The class that the Style Settings plugin puts on <body> for each level of Phiolet.
+const LEVELS = {
+  deep: 'phiolet-dark-deep',
+  between: 'phiolet-dark-between',
+  phiolet: 'phiolet-dark-default',
+  light: 'phiolet-dark-light',
+  lighter: 'phiolet-dark-lighter',
+  day: 'phiolet-light-day',
+  haze: 'phiolet-light-haze',
+};
+
 const USAGE =
-  'Usage: node scripts/obsidian-preview.mjs [--mode reading|live] [--scroll <pixels>] [--command <id>] "<theme-folder>" <output.png>';
+  'Usage: node scripts/obsidian-preview.mjs [--mode reading|live] [--light] [--level <name>] [--size <W>x<H>] [--scroll <pixels>] [--command <id>] "<theme-folder>" <output.png>';
 
 function parseArgs(argv) {
   let mode = 'reading';
   let scroll = 0;
   let command = null;
+  let light = false;
+  let level = null;
+  let size = DEFAULT_SIZE;
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -54,6 +76,12 @@ function parseArgs(argv) {
       scroll = Number(argv[++i]);
     } else if (arg === '--command') {
       command = argv[++i];
+    } else if (arg === '--light') {
+      light = true;
+    } else if (arg === '--level') {
+      level = argv[++i];
+    } else if (arg === '--size') {
+      size = argv[++i];
     } else if (arg === '-h' || arg === '--help') {
       console.log(USAGE);
       process.exit(0);
@@ -68,6 +96,18 @@ function parseArgs(argv) {
   }
   if (!Number.isFinite(scroll) || scroll < 0) {
     throw new Error('Invalid --scroll. Expected a number of pixels.');
+  }
+  if (level !== null && !Object.hasOwn(LEVELS, level)) {
+    throw new Error(`Invalid --level "${level}". Expected one of: ${Object.keys(LEVELS).join(', ')}.`);
+  }
+  const levelClass = level && LEVELS[level];
+  const lightLevel = Boolean(levelClass?.startsWith('phiolet-light-'));
+  if (light && level && !lightLevel) {
+    throw new Error(`--level ${level} is a dark level, so it does not go with --light.`);
+  }
+  const [, width, height] = (/^(\d+)x(\d+)$/.exec(size) ?? []).map(Number);
+  if (!width || !height) {
+    throw new Error(`Invalid --size "${size}". Expected a width and a height, for example ${DEFAULT_SIZE}.`);
   }
   if (positional.length !== 2) {
     throw new Error(USAGE);
@@ -86,7 +126,18 @@ function parseArgs(argv) {
   if (!existsSync(SAMPLE_VAULT_SRC) || !statSync(SAMPLE_VAULT_SRC).isDirectory()) {
     throw new Error(`Sample vault directory not found: ${SAMPLE_VAULT_SRC}`);
   }
-  return { mode, scroll, command, themeDir, themeName: basename(themeDir), outputPath };
+  return {
+    mode,
+    scroll,
+    command,
+    light: light || lightLevel,
+    levelClass,
+    width,
+    height,
+    themeDir,
+    themeName: basename(themeDir),
+    outputPath,
+  };
 }
 
 function getFreePort() {
@@ -244,11 +295,12 @@ async function waitForCondition(fn, description, timeoutMs = 20000, intervalMs =
   );
 }
 
-function buildTempVault(tmpRoot, themeDir, themeName, mode) {
+function buildTempVault(tmpRoot, themeDir, themeName, mode, colorScheme) {
   const userDataDir = join(tmpRoot, 'user-data');
   const xdgConfig = join(tmpRoot, 'xdg-config');
   const xdgCache = join(tmpRoot, 'xdg-cache');
   const xdgState = join(tmpRoot, 'xdg-state');
+  const tmpDir = join(tmpRoot, 'tmp');
   const vaultDir = join(tmpRoot, VAULT_NAME);
   const obsidianDir = join(vaultDir, '.obsidian');
   const themeDest = join(obsidianDir, 'themes', themeName);
@@ -257,6 +309,7 @@ function buildTempVault(tmpRoot, themeDir, themeName, mode) {
   mkdirSync(xdgConfig, { recursive: true });
   mkdirSync(xdgCache, { recursive: true });
   mkdirSync(xdgState, { recursive: true });
+  mkdirSync(tmpDir, { recursive: true });
   mkdirSync(themeDest, { recursive: true });
 
   cpSync(SAMPLE_VAULT_SRC, vaultDir, { recursive: true });
@@ -264,7 +317,7 @@ function buildTempVault(tmpRoot, themeDir, themeName, mode) {
 
   writeFileSync(
     join(obsidianDir, 'appearance.json'),
-    JSON.stringify({ cssTheme: themeName, theme: 'obsidian' }, null, 2)
+    JSON.stringify({ cssTheme: themeName, theme: colorScheme }, null, 2)
   );
 
   writeFileSync(
@@ -276,6 +329,7 @@ function buildTempVault(tmpRoot, themeDir, themeName, mode) {
         readableLineLength: true,
         defaultViewMode: mode === 'live' ? 'source' : 'preview',
         promptDelete: false,
+        settingsPopoutWindow: false,
       },
       null,
       2
@@ -300,7 +354,7 @@ function buildTempVault(tmpRoot, themeDir, themeName, mode) {
     )
   );
 
-  return { userDataDir, xdgConfig, xdgCache, xdgState, vaultDir };
+  return { userDataDir, xdgConfig, xdgCache, xdgState, tmpDir, vaultDir };
 }
 
 async function stopProcessGroup(child) {
@@ -344,7 +398,11 @@ async function stopProcessGroup(child) {
 }
 
 async function main() {
-  const { mode, scroll, command, themeDir, themeName, outputPath } = parseArgs(process.argv.slice(2));
+  const { mode, scroll, command, light, levelClass, width, height, themeDir, themeName, outputPath } =
+    parseArgs(process.argv.slice(2));
+  // Obsidian's own names for the two base colour schemes, and the class each one puts on <body>.
+  const colorScheme = light ? 'moonstone' : 'obsidian';
+  const modeClass = light ? 'theme-light' : 'theme-dark';
   const tmpRoot = mkdtempSync(join(tmpdir(), 'obsidian-preview-'));
   let child = null;
   let cdp = null;
@@ -380,11 +438,12 @@ async function main() {
   process.once('SIGTERM', onSignal);
 
   try {
-    const { userDataDir, xdgConfig, xdgCache, xdgState } = buildTempVault(
+    const { userDataDir, xdgConfig, xdgCache, xdgState, tmpDir } = buildTempVault(
       tmpRoot,
       themeDir,
       themeName,
-      mode
+      mode,
+      colorScheme
     );
     const port = await getFreePort();
 
@@ -401,6 +460,7 @@ async function main() {
     env.XDG_CONFIG_HOME = xdgConfig;
     env.XDG_CACHE_HOME = xdgCache;
     env.XDG_STATE_HOME = xdgState;
+    env.TMPDIR = tmpDir; // Electron leaves small folders behind here
     env.ELECTRON_OZONE_PLATFORM_HINT = 'headless';
 
     const args = [
@@ -409,6 +469,7 @@ async function main() {
       '--disable-gpu',
       '--disable-dev-shm-usage',
       '--no-first-run',
+      '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
       `--user-data-dir=${userDataDir}`,
       `--remote-debugging-port=${port}`,
     ];
@@ -451,7 +512,7 @@ async function main() {
       try {
         const remote = require('@electron/remote');
         const win = remote.getCurrentWindow();
-        win.setContentSize(${WIDTH}, ${HEIGHT});
+        win.setContentSize(${width}, ${height});
       } catch {
         // Fallback to CDP metrics override alone
       }
@@ -459,13 +520,13 @@ async function main() {
     })()`);
 
     await cdp.send('Emulation.setDeviceMetricsOverride', {
-      width: WIDTH,
-      height: HEIGHT,
+      width,
+      height,
       deviceScaleFactor: SCALE,
       mobile: false,
     });
 
-    // Dismiss any startup/trust modal, verify theme + dark mode, configure sidebars, and open sample note.
+    // Dismiss any startup/trust modal, set theme, mode and level, configure sidebars, and open sample note.
     await cdp.eval(`(async () => {
       for (const btn of document.querySelectorAll('.modal-container .modal-close-button')) {
         btn.click();
@@ -477,10 +538,12 @@ async function main() {
       if (app.customCss && app.customCss.theme !== ${JSON.stringify(themeName)}) {
         app.customCss.setTheme(${JSON.stringify(themeName)});
       }
-      if (!document.body.classList.contains('theme-dark')) {
-        app.changeTheme?.('obsidian');
-        app.setTheme?.('obsidian');
+      if (!document.body.classList.contains(${JSON.stringify(modeClass)})) {
+        app.changeTheme?.(${JSON.stringify(colorScheme)});
+        app.setTheme?.(${JSON.stringify(colorScheme)});
       }
+      const levelClass = ${JSON.stringify(levelClass)};
+      if (levelClass) document.body.classList.add(levelClass);
 
       app.workspace.leftSplit?.expand?.();
       app.workspace.rightSplit?.collapse?.();
@@ -544,7 +607,7 @@ async function main() {
           const themeName = ${JSON.stringify(themeName)};
 
           const themeOk = app.customCss?.theme === themeName
-            && document.body.classList.contains('theme-dark')
+            && document.body.classList.contains(${JSON.stringify(modeClass)})
             && Boolean(app.customCss?.styleEl?.textContent?.trim()?.length);
 
           const leftEl = document.querySelector('.workspace-split.mod-left-split');
@@ -581,8 +644,10 @@ async function main() {
             const mathEls = view?.querySelectorAll('.math').length || 0;
             const math = checkMath(view);
             details = { hasView: Boolean(view), h1, h4, codeTokens, callout, table, checkbox, mathEls, ...math };
+            // Obsidian only renders the sections near the window, so a low window has no end of the note.
+            const wholeNote = ${height < DEFAULT_HEIGHT} || (h4 && callout && table && checkbox);
             contentOk = Boolean(
-              view && h1 && h4 && codeTokens >= 5 && callout && table && checkbox &&
+              view && h1 && codeTokens >= 5 && wholeNote &&
               mathEls >= 1 && math.mathRendered >= mathEls &&
               math.mathCssReady && math.fracStyled
             );
@@ -615,10 +680,12 @@ async function main() {
     );
 
     // Set the scroll position right before the capture, give Obsidian time to render the
-    // sections that scrolled into view, then wait two animation frames for the paint.
+    // sections that scrolled into view, then wait two animation frames for the paint. Obsidian may
+    // have reported "Indexing complete" in the meantime, so that notice goes too.
     await cdp.eval(`new Promise((r) => {
       const scroller = document.querySelector(${JSON.stringify(mode === 'reading' ? '.markdown-preview-view' : '.cm-scroller')});
       if (scroller) scroller.scrollTop = ${scroll};
+      for (const notice of document.querySelectorAll('.notice')) notice.remove();
       setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), ${scroll > 0 ? 500 : 0});
     })`);
 
@@ -634,9 +701,9 @@ async function main() {
 
     const imgWidth = pngBytes.readUInt32BE(16);
     const imgHeight = pngBytes.readUInt32BE(20);
-    if (imgWidth !== WIDTH * SCALE || imgHeight !== HEIGHT * SCALE) {
+    if (imgWidth !== width * SCALE || imgHeight !== height * SCALE) {
       throw new Error(
-        `Unexpected screenshot dimensions ${imgWidth}x${imgHeight} (expected ${WIDTH * SCALE}x${HEIGHT * SCALE})`
+        `Unexpected screenshot dimensions ${imgWidth}x${imgHeight} (expected ${width * SCALE}x${height * SCALE})`
       );
     }
 
@@ -652,7 +719,7 @@ async function main() {
       // Expected if CDP closes while Electron quits
     }
 
-    console.log(`Saved ${outputPath} (${imgWidth}x${imgHeight}, ${mode} view, theme "${themeName}")`);
+    console.log(`Saved ${outputPath} (${imgWidth}x${imgHeight}, ${mode} view, theme "${themeName}"${levelClass ? `, ${levelClass}` : ''})`);
   } catch (err) {
     if (stderrBuf.trim()) {
       console.error('Obsidian stderr tail:\n' + stderrBuf.trim());

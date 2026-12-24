@@ -2,62 +2,88 @@
   "name": "phiolet",
   "displayName": "Phiolet",
   "description": "A high-contrast theme in blues and purples: five dark background levels and two light themes.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "fzizzle",
   "license": "MIT",
+  "homepage": "https://github.com/fzizzle/phiolet#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/fzizzle/phiolet"
   },
+  "bugs": {
+    "url": "https://github.com/fzizzle/phiolet/issues"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#16161e",
+    "theme": "dark"
+  },
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.111.0"
   },
   "categories": [
     "Themes"
   ],
   "keywords": [
     "theme",
-    "dark",
-    "light",
+    "color theme",
+    "dark theme",
+    "light theme",
     "high contrast",
     "purple",
-    "blue",
     "violet",
+    "lilac",
+    "indigo",
+    "blue",
     "italic"
+  ],
+  "files": [
+    "themes",
+    "icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "contributes": {
     "themes": [
       {
+        "id": "Phiolet Deep",
         "label": "Phiolet Deep",
         "uiTheme": "vs-dark",
         "path": "./themes/phiolet-deep-color-theme.json"
       },
       {
+        "id": "Phiolet Between",
         "label": "Phiolet Between",
         "uiTheme": "vs-dark",
         "path": "./themes/phiolet-between-color-theme.json"
       },
       {
+        "id": "Phiolet",
         "label": "Phiolet",
         "uiTheme": "vs-dark",
         "path": "./themes/phiolet-color-theme.json"
       },
       {
+        "id": "Phiolet Light",
         "label": "Phiolet Light",
         "uiTheme": "vs-dark",
         "path": "./themes/phiolet-light-color-theme.json"
       },
       {
+        "id": "Phiolet Lighter",
         "label": "Phiolet Lighter",
         "uiTheme": "vs-dark",
         "path": "./themes/phiolet-lighter-color-theme.json"
       },
       {
+        "id": "Phiolet Day",
         "label": "Phiolet Day",
         "uiTheme": "vs",
         "path": "./themes/phiolet-day-color-theme.json"
       },
       {
+        "id": "Phiolet Day Haze",
         "label": "Phiolet Day Haze",
         "uiTheme": "vs",
         "path": "./themes/phiolet-day-haze-color-theme.json"
