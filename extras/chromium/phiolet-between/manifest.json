@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Phiolet Between",
+  "version": "1.0.0",
+  "description": "A dark theme on a gray with a little ultraviolet in it, with lilac icons.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        20,
+        21,
+        28
+      ],
+      "frame_inactive": [
+        20,
+        21,
+        28
+      ],
+      "button_background": [
+        20,
+        21,
+        28
+      ],
+      "background_tab": [
+        20,
+        21,
+        28
+      ],
+      "background_tab_inactive": [
+        20,
+        21,
+        28
+      ],
+      "tab_background_text": [
+        222,
+        224,
+        226
+      ],
+      "tab_background_text_inactive": [
+        177,
+        179,
+        181
+      ],
+      "toolbar": [
+        38,
+        39,
+        51
+      ],
+      "tab_text": [
+        255,
+        255,
+        255
+      ],
+      "toolbar_text": [
+        255,
+        255,
+        255
+      ],
+      "bookmark_text": [
+        222,
+        224,
+        226
+      ],
+      "toolbar_button_icon": [
+        218,
+        200,
+        255
+      ],
+      "omnibox_background": [
+        45,
+        46,
+        59
+      ],
+      "omnibox_text": [
+        255,
+        255,
+        255
+      ],
+      "ntp_background": [
+        25,
+        26,
+        35
+      ],
+      "ntp_text": [
+        255,
+        255,
+        255
+      ]
+    }
+  }
+}

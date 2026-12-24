@@ -1,0 +1,106 @@
+{
+  "manifest_version": 2,
+  "name": "Phiolet Haze",
+  "version": "1.0.0",
+  "description": "Blues and purples on a violet-gray: Phiolet in dark mode, Phiolet Day Haze in light mode.",
+  "author": "fzizzle",
+  "homepage_url": "https://github.com/fzizzle/phiolet",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phiolet-haze@fzizzle"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#cbc9f1",
+      "frame_inactive": "#d4d4e4",
+      "tab_background_text": "#3d3a51",
+      "tab_background_separator": "#7c75b7",
+      "tab_selected": "#ebebf8",
+      "tab_text": "#141423",
+      "tab_line": "#684fc8",
+      "toolbar": "#ebebf8",
+      "toolbar_text": "#141423",
+      "toolbar_top_separator": "#ebebf8",
+      "toolbar_bottom_separator": "#aca6d9",
+      "toolbar_vertical_separator": "#c3c3de",
+      "icons": "#684fc8",
+      "icons_attention": "#0264ac",
+      "button_background_hover": "#684fc824",
+      "button_background_active": "#684fc83d",
+      "toolbar_field": "#f4f5fc",
+      "toolbar_field_text": "#141423",
+      "toolbar_field_border": "#aca6d9",
+      "toolbar_field_focus": "#f4f5fc",
+      "toolbar_field_text_focus": "#141423",
+      "toolbar_field_border_focus": "#684fc8",
+      "toolbar_field_highlight": "#5340a1",
+      "toolbar_field_highlight_text": "#ffffff",
+      "popup": "#f4f5fc",
+      "popup_text": "#141423",
+      "popup_border": "#c3c3de",
+      "popup_highlight": "#c8c8fb",
+      "popup_highlight_text": "#141423",
+      "sidebar": "#dcdcee",
+      "sidebar_text": "#141423",
+      "sidebar_border": "#c3c3de",
+      "sidebar_highlight": "#c8c8fb",
+      "sidebar_highlight_text": "#141423",
+      "ntp_background": "#e4e5f4",
+      "ntp_card_background": "#f4f5fc",
+      "ntp_text": "#141423"
+    },
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    }
+  },
+  "dark_theme": {
+    "colors": {
+      "frame": "#171821",
+      "frame_inactive": "#171821",
+      "tab_background_text": "#dee0e2",
+      "tab_background_separator": "#303141",
+      "tab_selected": "#2a2b39",
+      "tab_text": "#ffffff",
+      "tab_line": "#2a2b39",
+      "toolbar": "#2a2b39",
+      "toolbar_text": "#ffffff",
+      "toolbar_top_separator": "#2a2b39",
+      "toolbar_bottom_separator": "#303141",
+      "toolbar_vertical_separator": "#3e3f54",
+      "icons": "#dac8ff",
+      "icons_attention": "#87c8ff",
+      "button_background_hover": "#8687df40",
+      "button_background_active": "#8687df66",
+      "toolbar_field": "#3e3f54",
+      "toolbar_field_text": "#ffffff",
+      "toolbar_field_border": "#3e3f54",
+      "toolbar_field_focus": "#303141",
+      "toolbar_field_text_focus": "#ffffff",
+      "toolbar_field_border_focus": "#8687df",
+      "toolbar_field_highlight": "#585897",
+      "toolbar_field_highlight_text": "#ffffff",
+      "popup": "#242532",
+      "popup_text": "#ffffff",
+      "popup_border": "#303141",
+      "popup_highlight": "#3e3f54",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#171821",
+      "sidebar_text": "#ffffff",
+      "sidebar_border": "#303141",
+      "sidebar_highlight": "#3e3f54",
+      "sidebar_highlight_text": "#ffffff",
+      "ntp_background": "#1c1d28",
+      "ntp_card_background": "#242532",
+      "ntp_text": "#ffffff"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}

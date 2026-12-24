@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Phiolet Day Haze",
+  "version": "1.0.0",
+  "description": "A light theme on a pale lilac-gray, with violet icons.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        203,
+        201,
+        241
+      ],
+      "frame_inactive": [
+        212,
+        212,
+        228
+      ],
+      "button_background": [
+        203,
+        201,
+        241
+      ],
+      "background_tab": [
+        203,
+        201,
+        241
+      ],
+      "background_tab_inactive": [
+        212,
+        212,
+        228
+      ],
+      "tab_background_text": [
+        61,
+        58,
+        81
+      ],
+      "tab_background_text_inactive": [
+        93,
+        90,
+        115
+      ],
+      "toolbar": [
+        228,
+        226,
+        249
+      ],
+      "tab_text": [
+        20,
+        20,
+        35
+      ],
+      "toolbar_text": [
+        20,
+        20,
+        35
+      ],
+      "bookmark_text": [
+        61,
+        58,
+        81
+      ],
+      "toolbar_button_icon": [
+        104,
+        79,
+        200
+      ],
+      "omnibox_background": [
+        244,
+        245,
+        252
+      ],
+      "omnibox_text": [
+        20,
+        20,
+        35
+      ],
+      "ntp_background": [
+        228,
+        229,
+        244
+      ],
+      "ntp_text": [
+        20,
+        20,
+        35
+      ]
+    }
+  }
+}

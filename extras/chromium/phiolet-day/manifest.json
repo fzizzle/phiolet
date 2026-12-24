@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Phiolet Day",
+  "version": "1.0.0",
+  "description": "A light theme on a pale lilac-gray, with violet icons.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        212,
+        211,
+        251
+      ],
+      "frame_inactive": [
+        222,
+        222,
+        238
+      ],
+      "button_background": [
+        212,
+        211,
+        251
+      ],
+      "background_tab": [
+        212,
+        211,
+        251
+      ],
+      "background_tab_inactive": [
+        222,
+        222,
+        238
+      ],
+      "tab_background_text": [
+        61,
+        58,
+        81
+      ],
+      "tab_background_text_inactive": [
+        98,
+        96,
+        121
+      ],
+      "toolbar": [
+        238,
+        237,
+        255
+      ],
+      "tab_text": [
+        20,
+        20,
+        35
+      ],
+      "toolbar_text": [
+        20,
+        20,
+        35
+      ],
+      "bookmark_text": [
+        61,
+        58,
+        81
+      ],
+      "toolbar_button_icon": [
+        112,
+        88,
+        210
+      ],
+      "omnibox_background": [
+        251,
+        251,
+        254
+      ],
+      "omnibox_text": [
+        20,
+        20,
+        35
+      ],
+      "ntp_background": [
+        238,
+        239,
+        248
+      ],
+      "ntp_text": [
+        20,
+        20,
+        35
+      ]
+    }
+  }
+}

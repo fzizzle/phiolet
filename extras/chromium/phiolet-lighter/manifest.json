@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Phiolet Lighter",
+  "version": "1.0.0",
+  "description": "A dark theme on a gray with a little ultraviolet in it, with lilac icons.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        38,
+        39,
+        52
+      ],
+      "frame_inactive": [
+        38,
+        39,
+        52
+      ],
+      "button_background": [
+        38,
+        39,
+        52
+      ],
+      "background_tab": [
+        38,
+        39,
+        52
+      ],
+      "background_tab_inactive": [
+        38,
+        39,
+        52
+      ],
+      "tab_background_text": [
+        222,
+        224,
+        226
+      ],
+      "tab_background_text_inactive": [
+        177,
+        179,
+        181
+      ],
+      "toolbar": [
+        57,
+        58,
+        79
+      ],
+      "tab_text": [
+        255,
+        255,
+        255
+      ],
+      "toolbar_text": [
+        255,
+        255,
+        255
+      ],
+      "bookmark_text": [
+        222,
+        224,
+        226
+      ],
+      "toolbar_button_icon": [
+        218,
+        200,
+        255
+      ],
+      "omnibox_background": [
+        64,
+        65,
+        88
+      ],
+      "omnibox_text": [
+        255,
+        255,
+        255
+      ],
+      "ntp_background": [
+        43,
+        44,
+        61
+      ],
+      "ntp_text": [
+        255,
+        255,
+        255
+      ]
+    }
+  }
+}

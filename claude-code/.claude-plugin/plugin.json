@@ -1,0 +1,19 @@
+{
+  "name": "phiolet",
+  "displayName": "Phiolet",
+  "version": "1.0.0",
+  "description": "Phiolet colour themes for Claude Code: blues and purples, one dark and two light.",
+  "author": {
+    "name": "fzizzle"
+  },
+  "homepage": "https://github.com/fzizzle/phiolet",
+  "repository": "https://github.com/fzizzle/phiolet",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "purple",
+    "blue"
+  ]
+}

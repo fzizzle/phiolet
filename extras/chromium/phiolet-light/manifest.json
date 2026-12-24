@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Phiolet Light",
+  "version": "1.0.0",
+  "description": "A dark theme on a gray with a little ultraviolet in it, with lilac icons.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [
+        31,
+        32,
+        43
+      ],
+      "frame_inactive": [
+        31,
+        32,
+        43
+      ],
+      "button_background": [
+        31,
+        32,
+        43
+      ],
+      "background_tab": [
+        31,
+        32,
+        43
+      ],
+      "background_tab_inactive": [
+        31,
+        32,
+        43
+      ],
+      "tab_background_text": [
+        222,
+        224,
+        226
+      ],
+      "tab_background_text_inactive": [
+        177,
+        179,
+        181
+      ],
+      "toolbar": [
+        50,
+        51,
+        69
+      ],
+      "tab_text": [
+        255,
+        255,
+        255
+      ],
+      "toolbar_text": [
+        255,
+        255,
+        255
+      ],
+      "bookmark_text": [
+        222,
+        224,
+        226
+      ],
+      "toolbar_button_icon": [
+        218,
+        200,
+        255
+      ],
+      "omnibox_background": [
+        57,
+        58,
+        78
+      ],
+      "omnibox_text": [
+        255,
+        255,
+        255
+      ],
+      "ntp_background": [
+        36,
+        37,
+        51
+      ],
+      "ntp_text": [
+        255,
+        255,
+        255
+      ]
+    }
+  }
+}

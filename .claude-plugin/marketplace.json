@@ -1,0 +1,14 @@
+{
+  "name": "fzizzle",
+  "description": "Phiolet colour themes.",
+  "owner": {
+    "name": "fzizzle"
+  },
+  "plugins": [
+    {
+      "name": "phiolet",
+      "source": "./claude-code",
+      "description": "Phiolet colour themes for Claude Code: blues and purples, one dark and two light."
+    }
+  ]
+}
