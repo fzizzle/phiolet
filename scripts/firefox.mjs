@@ -43,8 +43,8 @@ function look(t) {
       toolbar_field_focus: light ? p.pop : p.border,
       toolbar_field_text_focus: p.fg,
       toolbar_field_border_focus: p.focus,
-      toolbar_field_highlight: light ? p.sel : p.button, // selected text
-      toolbar_field_highlight_text: '#ffffff',
+      toolbar_field_highlight: light ? p.selPale : p.button, // selected text
+      toolbar_field_highlight_text: light ? p.fg : '#ffffff',
 
       popup: pop,
       popup_text: p.fg,

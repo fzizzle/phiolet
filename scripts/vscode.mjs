@@ -505,8 +505,7 @@ function vscodeColors(t) {
 
     'terminal.background': p.side,
     'terminal.foreground': p.fg,
-    'terminal.selectionBackground': p.sel,
-    ...(p.light ? { 'terminal.selectionForeground': p.onDark } : {}),
+    'terminal.selectionBackground': p.selVeil ?? p.sel,
     'terminalCursor.foreground': p.accent,
     'terminal.ansiBlack': a.black,
     'terminal.ansiRed': a.red,

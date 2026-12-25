@@ -41,7 +41,7 @@ T3 Code ignores syntax colours in themes from this folder. Code in chats still g
 - Links, headings, file icons, the backgrounds of changed lines and a few other details have no setting in T3 Code's theme format, so the files change them with CSS. The light themes also use it for tabs, buttons, notices and selected text. That part depends on names inside the app, and an update can break it. The main colours are not affected.
 - The icons of some file types, such as Java, Lua, PHP and TOML, keep the app's own colours.
 - The 16 terminal colours are fixed in T3 Code. The theme sets only the terminal's background, text, cursor, selection and scrollbar.
-- Selected text is white on deep violet in the light themes. The file viewer and the terminal cannot recolour the text, so there the selection is pale and the text keeps its colours.
+- The selection is pale violet in the light themes, and the text on it keeps its colours.
 - The file viewer sometimes redraws a file without italics, with any theme. The diffs and the code in chats keep them.
 - In HTML files, attributes are green like decorators, because T3 Code does not tell the two apart.
 - If a theme hides something you need, press `Ctrl+Alt+A`, or `Cmd+Option+A` on a Mac, to switch to another theme.

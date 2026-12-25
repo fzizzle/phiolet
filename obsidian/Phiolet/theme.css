@@ -157,7 +157,7 @@ settings:
   --phiolet-inline: #057073;
   --phiolet-focus: #7058d2;
   --phiolet-on-accent: #fff;
-  --phiolet-picked: #4a398e;
+  --phiolet-picked: #6b5abe40;
   --phiolet-mark: #7058d2;
   --phiolet-mark-orange: #b65403;
   --phiolet-mark-yellow: #986e02;
@@ -251,7 +251,7 @@ settings:
   --phiolet-inline: #056a6e;
   --phiolet-focus: #684fc8;
   --phiolet-on-accent: #fff;
-  --phiolet-picked: #4a398e;
+  --phiolet-picked: #6b5abe40;
   --phiolet-mark: #7058d2;
   --phiolet-mark-orange: #b65403;
   --phiolet-mark-yellow: #986e02;
@@ -681,7 +681,8 @@ settings:
   --shadow-s: 0 1px 2px rgba(50, 40, 122, 0.06), 0 3px 8px rgba(50, 40, 122, 0.08), 0 14px 30px rgba(50, 40, 122, 0.12);
   --shadow-l: 0 2px 8px rgba(50, 40, 122, 0.1), 0 8px 26px rgba(50, 40, 122, 0.15), 0 22px 60px rgba(50, 40, 122, 0.18);
 
-  /* Text on selections, highlights and matches is white. See also the rules for elements. */
+  /* Selected text is pale and keeps its colours. Highlights and matches have white text. See also the
+     rules for elements. */
   --text-selection: var(--phiolet-picked);
   --text-highlight-bg: var(--phiolet-mark);
 
@@ -940,20 +941,6 @@ pre .token.deleted {
 }
 
 /* ---- Elements in light only ---- */
-
-/* White text on a deep selection. The page of a PDF has its own, invisible text on top. */
-.theme-light ::selection {
-  color: var(--phiolet-on-accent);
-}
-
-.theme-light .textLayer ::selection {
-  color: transparent;
-}
-
-/* Where the selection is not drawn, the text keeps its colours. */
-.theme-light .cm-table-widget:is(.has-selection, .is-selected) ::selection {
-  color: currentcolor;
-}
 
 /* Two places that use the colour of the selection as a background and keep their dark text */
 .theme-light .search-result-file-match,

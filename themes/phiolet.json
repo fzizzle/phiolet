@@ -2766,7 +2766,7 @@
         "tab.inactive_background": "#e6e6f6",
         "tab.active_background": "#f4f4fe",
         "search.match_background": "#057574",
-        "search.active_match_background": "#6233e9",
+        "search.active_match_background": "#6644d7",
         "panel.background": "#e6e6f6",
         "panel.focused_border": "#7058d2",
         "panel.indent_guide": "#cdcce6b3",
@@ -2790,7 +2790,7 @@
         "editor.hover_line_number": "#141423",
         "editor.code_lens.foreground": "#626079",
         "editor.debugger_active_line.background": "#ffde8599",
-        "editor.invisible": "#a7a2e1",
+        "editor.invisible": "#8581bd",
         "editor.wrap_guide": "#cdcce699",
         "editor.active_wrap_guide": "#cdcce6",
         "editor.indent_guide": "#cdcce6b3",
@@ -2907,7 +2907,7 @@
           {
             "cursor": "#7058d2",
             "background": "#7058d2",
-            "selection": "#6b5abe"
+            "selection": "#6b5abe40"
           },
           {
             "cursor": "#057073",
@@ -3307,7 +3307,7 @@
         "tab.inactive_background": "#dcdcee",
         "tab.active_background": "#ebebf8",
         "search.match_background": "#057574",
-        "search.active_match_background": "#6233e9",
+        "search.active_match_background": "#6644d7",
         "panel.background": "#dcdcee",
         "panel.focused_border": "#684fc8",
         "panel.indent_guide": "#c3c3deb3",
@@ -3331,7 +3331,7 @@
         "editor.hover_line_number": "#141423",
         "editor.code_lens.foreground": "#5d5a73",
         "editor.debugger_active_line.background": "#ffdd7f99",
-        "editor.invisible": "#a7a2e1",
+        "editor.invisible": "#8581bd",
         "editor.wrap_guide": "#c3c3de99",
         "editor.active_wrap_guide": "#c3c3de",
         "editor.indent_guide": "#c3c3deb3",
@@ -3448,7 +3448,7 @@
           {
             "cursor": "#684fc8",
             "background": "#684fc8",
-            "selection": "#6b5abe"
+            "selection": "#6b5abe40"
           },
           {
             "cursor": "#056a6e",

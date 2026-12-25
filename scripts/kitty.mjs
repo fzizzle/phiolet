@@ -18,8 +18,10 @@ export function terminal(p) {
     matchRow: p.kwRow ?? p.kw,         // the same on a selected row
     faint: p.light ? p.muted : mix(p.dim, p.muted, 0.5), // quiet text that people still have to read
     row: p.selSoft ?? p.sel,           // the picked row of a list, whose text keeps its colours
-    sel: p.sel,                        // selected text, drawn in onSel
+    sel: p.sel,                        // a deep or dark fill, drawn in onSel
     onSel: p.onDark ?? p.fg,
+    selText: p.selPale ?? p.sel,       // selected text, drawn in onSelText where the app cannot keep the text's colours
+    onSelText: p.fg,
     find: p.find ?? p.type,            // search matches, drawn in onFind
     onFind: p.onDark ?? p.bg,
     white: p.onDark ?? p.fg,           // text on the Ultra Violet swatch
@@ -81,8 +83,8 @@ function kittyConf(theme) {
 ` + group('Text and selection', {
     foreground: p.fg,
     background: p.bg,
-    selection_foreground: t.onSel,
-    selection_background: t.sel,
+    selection_foreground: p.light ? 'none' : t.onSelText, // 'none' keeps the colours of the text
+    selection_background: t.selText,
   }) + group('Cursor', {
     cursor: p.accent,
     cursor_text_color: onMark,

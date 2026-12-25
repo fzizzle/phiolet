@@ -51,7 +51,7 @@ const levelTokens = (p) => ({
   hi: p.hi,
   active: p.active,
   border: p.border,
-  sel: p.selSoft ?? p.sel, // in light only for rows. Selected text has a deeper colour, `picked`
+  sel: p.selSoft ?? p.sel, // in light only for rows. Selected text has its own colour, `picked`
 });
 
 /** The colours shared by the dark levels. */
@@ -148,8 +148,9 @@ function lightTokens(t) {
     focus: p.focus,
     'on-accent': p.onDark,
 
+    picked: p.selVeil, // selected text: see-through, the text keeps its colours
+
     // text on these is white
-    picked: deeper(p.sel, 0.15), // selected text: deeper than in the editor themes, to stay apart from `mark`
     mark: MODES.light.kw, // highlighted text: the purple of Day in both, because that of Haze is too close to a selection
     'mark-orange': oklch(0.56, 0.155, 50),
     'mark-yellow': oklch(0.565, 0.122, 82), // about the brightest amber that carries white text
@@ -616,7 +617,8 @@ const LIGHT_ROLES = `/* Light only. The surfaces work as in the Phiolet editor t
   --shadow-s: 0 1px 2px ${SHADOW(0.06)}, 0 3px 8px ${SHADOW(0.08)}, 0 14px 30px ${SHADOW(0.12)};
   --shadow-l: 0 2px 8px ${SHADOW(0.1)}, 0 8px 26px ${SHADOW(0.15)}, 0 22px 60px ${SHADOW(0.18)};
 
-  /* Text on selections, highlights and matches is white. See also the rules for elements. */
+  /* Selected text is pale and keeps its colours. Highlights and matches have white text. See also the
+     rules for elements. */
   --text-selection: var(--phiolet-picked);
   --text-highlight-bg: var(--phiolet-mark);
 
@@ -918,21 +920,7 @@ const AFTER = `${PIECE}:not(.cm-formatting-highlight:not(${CLOSING}))`;
 /** What the editor puts in place of Markdown signs that it hides */
 const HIDDEN = '.cm-widgetBuffer + [contenteditable="false"] + .cm-widgetBuffer';
 
-const lightElementRules = ({ dark, light }) => `/* White text on a deep selection. The page of a PDF has its own, invisible text on top. */
-.theme-light ::selection {
-  color: var(--phiolet-on-accent);
-}
-
-.theme-light .textLayer ::selection {
-  color: transparent;
-}
-
-/* Where the selection is not drawn, the text keeps its colours. */
-.theme-light .cm-table-widget:is(.has-selection, .is-selected) ::selection {
-  color: currentcolor;
-}
-
-/* Two places that use the colour of the selection as a background and keep their dark text */
+const lightElementRules = ({ dark, light }) => `/* Two places that use the colour of the selection as a background and keep their dark text */
 .theme-light .search-result-file-match,
 .theme-light input:is([type="date"], [type="datetime-local"]) {
   --text-selection: var(--phiolet-sel);

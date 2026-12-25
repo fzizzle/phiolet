@@ -41,7 +41,7 @@ function micro(th) {
     brightyellow: p.mod,          // the position of a change
     magenta: `bold ${p.title}`,
 
-    selection: `${t.onSel},${t.sel}`,
+    selection: `${t.onSelText},${t.selText}`,
     hlsearch: `${t.onFind},${t.find}`,
     'match-brace': p.light ? `${p.fg},${p.selSoft}` : `${t.white},${p.button}`,
     'line-number': p.lineNo ?? p.muted,
@@ -62,7 +62,7 @@ function micro(th) {
 
     statusline: `${p.fg},${p.selSoft ?? p.active}`,
     'statusline.inactive': `${p.label ?? p.muted},${p.side}`,
-    'statusline.suggestions': p.light ? `${t.sel},${p.side}` : `${p.fg},${p.active}`, // the picked one has the two colours swapped: light on violet, like selected text
+    'statusline.suggestions': p.light ? `${t.sel},${p.side}` : `${p.fg},${p.active}`, // the picked one has the two colours swapped: light on violet
     tabbar: `${p.label ?? p.muted},${p.side}`,
     'tabbar.active': p.light ? `bold ${t.purple},${p.bar}` : `bold ${t.purple}`,
     divider: p.light ? `${p.side},${p.box}` : p.border, // micro swaps the two by itself: a violet line on the tone of the tab bar

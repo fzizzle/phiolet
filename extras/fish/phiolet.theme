@@ -21,7 +21,7 @@ fish_color_comment 66637c --italics
 fish_color_operator 057073
 fish_color_escape 057073
 fish_color_autosuggestion 776aac
-fish_color_selection ffffff --background=5340a1
+fish_color_selection 141423 --background=cdcae9
 fish_color_search_match ffffff --background=02787b
 fish_color_history_current --bold
 fish_color_cwd 684fc8

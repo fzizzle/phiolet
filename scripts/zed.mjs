@@ -136,8 +136,8 @@ function zedStyle(t) {
     'element.active': control.down,
     'element.selected': p.open ?? p.active, // the open file in the project panel, always on screen, so quieter than a picked row
     'element.disabled': control.off,
-    // Selected text in popups, the agent panel and rendered Markdown. Zed's own value, a quarter of
-    // the selection colour, is only strong enough in the light themes.
+    // Selected text in popups, the agent panel and rendered Markdown. Zed's own value, the selection
+    // colour at a quarter of its strength, is only strong enough in the light themes.
     ...(p.light ? {} : { 'element.selection_background': p.sel }),
     'drop_target.background': alpha(p.focus, 0.3),
     'drop_target.border': p.focus,
@@ -167,7 +167,9 @@ function zedStyle(t) {
     'tab.inactive_background': p.side,
     'tab.active_background': p.bar ?? p.bg,
     // Zed has no text colour for a highlight. It lightens text on a dark highlight by itself
-    // (the editor setting minimum_contrast_for_highlights), which the light themes rely on.
+    // (the editor setting minimum_contrast_for_highlights), which the search matches of the light themes
+    // rely on. Their selection is pale enough for Zed to leave the text alone at the default of 45. A
+    // setting of 75 turns selected text almost black.
     ...(p.light
       ? { 'search.match_background': p.findLift, 'search.active_match_background': p.findUnder }
       // Zed also selects the current match, and the selection drawn over it takes away a part of the amber.
@@ -197,8 +199,8 @@ function zedStyle(t) {
     'editor.hover_line_number': p.fg,
     'editor.code_lens.foreground': p.muted,
     'editor.debugger_active_line.background': p.light ? veil(caution.word, p.bg) : alpha(p.warn, 0.2),
-    // Zed draws these on the selection too, which is dark in the light themes, so they take a middle lilac there.
-    'editor.invisible': p.light ? oklch(0.74, 0.09, 287) : alpha(p.muted, 0.35),
+    // Zed draws these mostly on the selection, so in light they are a lilac that shows on the pale purple.
+    'editor.invisible': p.light ? oklch(0.63, 0.09, 287) : alpha(p.muted, 0.35),
     'editor.wrap_guide': alpha(p.border, 0.6),
     'editor.active_wrap_guide': p.border,
     'editor.indent_guide': alpha(p.border, 0.7),
@@ -259,7 +261,7 @@ function zedStyle(t) {
     // The first is you and the last is the AI agent, so those two have to differ. The others are
     // people you work with. Zed fills a list shorter than eight with its own colours.
     players: [
-      { cursor: p.accent, background: p.accent, selection: p.selLift ?? p.sel },
+      { cursor: p.accent, background: p.accent, selection: p.selVeil ?? p.sel },
       player(p.type), player(p.str), player(p.num), player(p.punct),
       player(mix(p.type, p.str, 0.5)), player(mix(p.kw, p.fn, 0.5)), player(link),
     ],

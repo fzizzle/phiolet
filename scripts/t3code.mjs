@@ -31,9 +31,6 @@ const violet = (L, C) => oklch(L, C, HUE);
 /** The blue of links. Keywords and functions swap their colours in the light themes. */
 const link = (p) => (p.light ? p.fn : p.kw);
 
-/** The current search match of the light themes: a vivid violet among the teal ones, the colour it has in Zed. */
-const current = (p) => mix(p.findUnder, p.selLift, 0.5);
-
 /** Popups, cards and code blocks of the light themes. Haze has a near-white of its own, in the violet hue of the frame around it. */
 const popup = (t) => (t.L > 0.94 ? t.p.pop : oklch(0.97, 0.012, 292));
 
@@ -109,7 +106,7 @@ function roles(t) {
     codeForeground: p.fg,
     searchMatchBackground: light ? p.find : violet(0.42, 0.1),
     searchMatchForeground: '#ffffff',
-    searchMatchActiveBackground: light ? current(p) : p.accent,
+    searchMatchActiveBackground: light ? p.findViolet : p.accent,
     searchMatchActiveForeground: onAccent,
 
     sidebar: p.side,
@@ -189,7 +186,7 @@ function interfaceCss(t, colors) {
       // Search in the file viewer and the diffs. One text colour serves both backgrounds, so the current match has to stay dark enough for white.
       'diffs-fg-search-match-override': colors.searchMatchForeground,
       'diffs-bg-search-match-override': colors.searchMatchBackground,
-      'diffs-bg-search-match-current-override': p.light ? current(p) : violet(0.57, 0.14),
+      'diffs-bg-search-match-current-override': p.light ? p.findViolet : violet(0.57, 0.14),
     })} }`,
     `${root} .chat-markdown :is(h1,h2,h3,h4,h5,h6) { color: ${p.title} !important; }`,
     // The file tree and the file viewer set these variables on their own element, so they have to be replaced there.
@@ -255,11 +252,11 @@ function lightCss(t, { root, list }) {
       'contrast-command-highlight': p.selSoft, 'contrast-command-selected': p.hover, // the command palette
     })} accent-color: ${p.accent}; caret-color: ${p.accent}; }`,
 
-    // Selected text is white on deep violet where the browser draws it. The file viewer draws its own
-    // selection behind the text and cannot recolour the text, so there it stays pale.
-    `${root} :not(.text-transparent, .text-transparent *)::selection { background: ${p.sel}; color: ${p.onDark}; }`,
+    // Selected text is pale violet and keeps its colours. The file viewer draws its own selection
+    // behind the text, in an opaque colour.
+    `${root} :not(.text-transparent, .text-transparent *)::selection { background: ${p.selVeil}; color: currentcolor; }`,
     `${root} .file-preview-virtualizer diffs-container::selection { background: ${selectedCode(t)}; color: currentcolor; }`,
-    // The word that is read aloud looks the same, in a pale block.
+    // The word that is read aloud is white on deep violet, in a pale block.
     `${root} ::highlight(t3-read-aloud-word) { background: ${p.sel}; color: ${p.onDark}; }`,
     style('[data-read-aloud=word]', { background: p.sel, color: p.onDark }),
 

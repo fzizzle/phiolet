@@ -84,8 +84,8 @@
       },
       "foreground": "#141423",
       "background": "#e4e5f4",
-      "selection_fg": "#ffffff",
-      "selection_bg": "#5340a1",
+      "selection_fg": "#141423",
+      "selection_bg": "#c6c2e6",
       "cursor_text": "#ffffff",
       "cursor": "#684fc8"
     }

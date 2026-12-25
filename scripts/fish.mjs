@@ -35,7 +35,7 @@ function section({ p }) {
     fish_color_operator: hex(p.type), // $name, * and ~, which fish replaces, like escapes
     fish_color_escape: hex(p.type),
     fish_color_autosuggestion: hex(p.ghost ?? t.faint),
-    fish_color_selection: on(t.onSel, t.sel),
+    fish_color_selection: on(t.onSelText, t.selText),
     fish_color_search_match: p.light ? on(t.onFind, t.find) : `--background=${hex(p.sel)}`, // without a text colour of its own, the match keeps the colours of the command
     fish_color_history_current: '--bold',
 

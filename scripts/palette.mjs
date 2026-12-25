@@ -129,9 +129,9 @@ export const DAY_VARIANTS = [
  *
  * The code colours differ in lightness as well as in hue: strings are the deepest and keywords the
  * lightest. Zed lightens them on its dark highlights: it looks for a lighter tone of the same colour
- * and takes the saturation away when that tone just misses its target. The code colours, `selLift`,
- * `findLift` and `findUnder` are chosen together so that they stay colourful there. A small change to
- * one of them can turn a colour gray in Zed.
+ * and takes the saturation away when that tone just misses its target. The code colours, `findLift`
+ * and `findUnder` are chosen together so that they stay colourful there. A small change to one of
+ * them can turn a colour gray in Zed.
  */
 export function dayPalette(v) {
   const FRAME = 287; // the hue of everything around the page: a little more violet than the page itself
@@ -145,6 +145,12 @@ export function dayPalette(v) {
     num: oklch(0.505 - 0.95 * v.ink, 0.097, 136), // numbers, constants, decorators: the tea green of the dark themes, deep enough to read here and quieter than the status green `add`
   };
   const border = frame(-0.1, 0.03);
+  const bg = oklch(v.L, v.C, HUE);
+  // Selected text is the purple seen through, at a quarter, and the text on it keeps its own colours.
+  const selLift = oklch(0.535, 0.15, 288), selOpacity = 0x40 / 255;
+  // The current search match in Zed as it shows while you type in the search bar, a vivid violet. Zed
+  // then draws the selection over the match at half its opacity.
+  const findViolet = mix(oklch(0.506, 0.25, 285), selLift, 0.5);
   return {
     light: true,
 
@@ -153,7 +159,7 @@ export function dayPalette(v) {
     line: oklch(v.L + 0.032 + v.ink / 5, 0.006 + 0.6 * v.C, FRAME), // current line: the lightest band, so that it stands out right below `bar`
     open: oklch(v.L + 0.03, 0.012, FRAME),       // the open file in the file tree
     bar: oklch(v.L + 0.015 + v.ink / 5, 0.006 + 0.6 * v.C, FRAME), // the active tab and the bar with the path below it, as one surface, halfway between the page and the current line
-    bg: oklch(v.L, v.C, HUE),                    // editor
+    bg,                                          // editor
     side: frame(-0.025, 0.017),                  // sidebar, tab bar, panels, status bar
     hi: frame(-0.035, 0.021),                    // quiet fills, such as key labels
     hover: frame(-0.06, 0.036),                  // a row, tab or menu under the pointer
@@ -163,8 +169,10 @@ export function dayPalette(v) {
     control: { fill: frame(-0.07, 0.03), hover: frame(-0.09, 0.033), down: frame(-0.115, 0.036), off: frame(-0.05, 0.029) }, // buttons without the purple: deep enough to be seen on a panel, and paler when disabled
 
     // highlights. Where the editor can recolour the text, a highlight is dark with white text.
-    sel: oklch(0.446, 0.15, 288),                         // text selection, where the app draws the text on it in `onDark`: a deep version of the purple
-    selLift: oklch(0.535, 0.15, 288),                     // text selection in Zed: a calmer version of the purple. Its terminal keeps dark text on it, so it is only as deep as white text needs
+    sel: oklch(0.446, 0.15, 288),                         // highlights that carry text in `onDark`, such as the word being read aloud: a deep version of the purple
+    selLift,                                              // the purple of selected text: a calmer version
+    selVeil: alpha(selLift, selOpacity),                  // selected text, where the app can draw a see-through colour
+    selPale: mix(bg, selLift, selOpacity),                // the same as it looks on the page, for apps that cannot
     selSoft: oklch(v.L - 0.085 + v.ink / 2, 0.07, 285),   // selected rows, and selected text in apps where the text keeps its colours
     selCode: oklch(v.L - 0.0515, 0.07, 290.5),            // selected code in VS Code: near the hue of the purple and as strong as the screen allows, so that it need not be dark under the thin italics
     selIdle: oklch(v.L - 0.052, 0.033 + 0.75 * v.ink, 287), // the same while you type in another panel: as light as `selCode`, but grayer
@@ -174,8 +182,9 @@ export function dayPalette(v) {
     findCur: oklch(0.34, 0.07, 205),                      // the current search match
     findLit: oklch(0.75, 0.095, 197),                     // the current match in VS Code, with dark text
     findSoft: oklch(0.84 - v.ink / 2, 0.08, 197),         // the current match where the text keeps its colours, as in the terminal
-    findLift: oklch(0.5095, 0.086, 194),                  // search matches in Zed, with the same depth as `selLift`
-    findUnder: oklch(0.506, 0.25, 285),                   // the current match in Zed, which covers it with half of `selLift`: together a violet, more vivid than the teal around it
+    findLift: oklch(0.5095, 0.086, 194),                  // search matches in Zed, only as deep as white text needs
+    findViolet,
+    findUnder: mix(findViolet, selLift, -selOpacity / 2 / (1 - selOpacity / 2)), // the current match in Zed: with the selection over it, `findViolet`
     findRing: oklch(0.77, 0.12, 195),
     onDark: '#ffffff',                                    // text on sel, find, findCur, focus, swatch and button
 

@@ -13,4 +13,5 @@ Changes since 0.1.0, which could only be built from the repository:
 - Types in Java, Go and PHP have the type colour, and Java annotations are tea green like decorators. Upper-case Python constants are tea green with a language server too.
 - Links are blue in the light themes too.
 - Placeholders, line numbers and inactive icons have more contrast in the light themes.
+- In the terminal of the light themes the selection is pale violet, and the text on it keeps its colours.
 - Phiolet now needs VS Code 1.111 or newer.

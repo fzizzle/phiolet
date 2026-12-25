@@ -41,7 +41,7 @@ While these files exist, kitty ignores the colours and background images in `kit
 
 ## Good to know
 
-- A selection is drawn in one text colour, so the text on it is always readable.
+- In the dark themes selected text is white. In the light themes the selection is pale violet and the text keeps its colours.
 - The bell border is amber. Red, amber and green are otherwise left to the programs that run in kitty.
 - The light themes also set `dim_opacity 0.85`, because kitty's own 0.4 makes faint text too pale on a light background. The three files for switching by the system only pass on colours, so with those you need the line in `kitty.conf`, where it makes faint text stronger in the dark theme too.
 - Italics come from the programs, not from the theme. Your font needs an italic style to show them.

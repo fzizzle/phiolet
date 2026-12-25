@@ -82,9 +82,9 @@ function colours(t) {
     code: p.side,
     h1: p.active, h2: p.hi, h3: p.hover,
 
-    // highlights. A light theme sets the text colour of a selection too, because its code colours are too pale on it.
+    // highlights. Selected text keeps its colours in every theme.
     row: p.active,
-    sel: p.sel, selFg: light ? p.onDark : null,
+    sel: p.selPale ?? p.sel,
     word: on(p.sel, 0.6), wordStrong: p.wordStrong ?? on(p.sel, 0.85),
     bracket: p.selSoft ?? on(p.focus, 0.4),
     find: LIGHT.p.find, findFg: WHITE, // the teal of the light themes, so that amber stays a warning
