@@ -910,12 +910,11 @@ const tintRules = Object.entries(TINTS).map(([name, { callouts = [], cards = [] 
 const strokeRules = ['red', 'orange', 'yellow', 'green', 'blue'].map((name) =>
   `.theme-light [data-highlight="${name}"],\n.theme-light .cm-highlight-${name} {\n  --phiolet-mark-line: var(--phiolet-stroke-${name});\n}`).join('\n\n');
 
-/** A piece of highlighted text in the editor, a piece that can have another one after it, and one that can
- * have another one before it. The signs that open and close a highlight are always at its ends. */
+/** A piece of highlighted text in the editor, and a piece that can have another one after it. The signs
+ * that open and close a highlight are always at its ends. */
 const PIECE = ':is(.cm-highlight, .cm-formatting-highlight, .cm-highlight-color-widget)';
 const CLOSING = '.cm-formatting-highlight-end';
 const BEFORE = `${PIECE}:not(${CLOSING})`;
-const AFTER = `${PIECE}:not(.cm-formatting-highlight:not(${CLOSING}))`;
 
 /** What the editor puts in place of Markdown signs that it hides */
 const HIDDEN = '.cm-widgetBuffer + [contenteditable="false"] + .cm-widgetBuffer';
@@ -976,16 +975,16 @@ ${strokeRules}
 }
 
 /* In the editor a highlight is a row of pieces, one for each kind of text. Only its two ends have
-   some space and round corners. */
+   some space and round corners: each following piece pulls back by 2px to cover the previous piece's
+   trailing padding and round corner. */
 .theme-light .cm-s-obsidian span${PIECE} {
   --phiolet-mark-start: 2px;
-  --phiolet-mark-end: 2px;
-  border-radius: var(--phiolet-mark-start) var(--phiolet-mark-end) 0 0;
+  border-radius: var(--phiolet-mark-start) 2px 0 0;
   box-shadow: 0 3px var(--phiolet-mark-line);
 }
 
 .theme-light .cm-s-obsidian span${PIECE}:not(.cm-inline-code, .external-link) {
-  padding-inline: var(--phiolet-mark-start) var(--phiolet-mark-end);
+  padding-inline: var(--phiolet-mark-start) 2px;
 }
 
 /* Code is smaller than the text beside it, so its piece needs more space above to be level. */
@@ -993,13 +992,33 @@ ${strokeRules}
   padding-block: 0.35em 0.07em;
 }
 
-.theme-light .cm-s-obsidian ${BEFORE} + span${AFTER},
-.theme-light .cm-s-obsidian ${BEFORE} + ${HIDDEN} + span${AFTER} {
+.theme-light .cm-s-obsidian ${BEFORE} + span.cm-highlight:not(.cm-formatting-highlight),
+.theme-light .cm-s-obsidian ${BEFORE} + ${HIDDEN} + span.cm-highlight:not(.cm-formatting-highlight),
+.theme-light .cm-s-obsidian ${BEFORE} + span.cm-formatting-highlight-end,
+.theme-light .cm-s-obsidian ${BEFORE} + span.cm-highlight-color-widget {
   --phiolet-mark-start: 0px;
+  margin-inline-start: -2px;
 }
 
-.theme-light .cm-s-obsidian span${BEFORE}:has(+ ${AFTER}, + ${HIDDEN} + ${AFTER}) {
-  --phiolet-mark-end: 0px;
+/* Code and external links keep Obsidian's own trailing padding instead of our 2px, so the next piece
+   adds 2px back on its own start to cover their round corner without shifting the text. */
+.theme-light .cm-s-obsidian :is(.cm-inline-code:not(.cm-formatting-code), .external-link) + span.cm-highlight:not(.cm-formatting-highlight, .cm-inline-code, .external-link),
+.theme-light .cm-s-obsidian :is(.cm-inline-code:not(.cm-formatting-code), .external-link) + ${HIDDEN} + span.cm-highlight:not(.cm-formatting-highlight, .cm-inline-code, .external-link),
+.theme-light .cm-s-obsidian :is(.cm-inline-code:not(.cm-formatting-code), .external-link) + span.cm-formatting-highlight-end {
+  padding-inline-start: 2px;
+}
+
+/* Backticks of inline code inside an edited highlight are always followed by more of the highlight,
+   so neither they nor the code between them need a round end or overlap from the piece after them. */
+.theme-light .cm-s-obsidian span.cm-highlight.cm-formatting-code,
+.theme-light .cm-s-obsidian .cm-formatting-code + span.cm-highlight.cm-inline-code {
+  border-top-right-radius: 0;
+}
+
+.theme-light .cm-s-obsidian span.cm-highlight.cm-formatting-code + span.cm-highlight:not(.cm-formatting-highlight),
+.theme-light .cm-s-obsidian span.cm-highlight.cm-formatting-code + span.cm-formatting-highlight-end,
+.theme-light .cm-s-obsidian span.cm-highlight.cm-inline-code + span.cm-highlight.cm-inline-code {
+  margin-inline-start: 0;
 }
 
 /* The dot of a highlight colour, in menus and beside the text while you edit it, has the clear colour.
@@ -1078,7 +1097,8 @@ ${strokeRules}
   box-shadow: -6px 0 var(--phiolet-line), 6px 0 var(--phiolet-line);
 }
 
-/* A heading has empty space above it, so its band is a layer of its own around the text only. */
+/* A heading has empty space above it (none when only an empty line lies between two headings), so
+   its band inherits that top padding and paints only its content box, keeping rounded top corners. */
 .theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-line.HyperMD-header.cm-active {
   position: relative;
   isolation: isolate;
@@ -1088,14 +1108,27 @@ ${strokeRules}
   content: "";
   position: absolute;
   z-index: -1;
-  inset: max(0px, var(--p-spacing) - 2px) -6px -4px;
+  inset: -2px -6px -4px;
+  padding-top: inherit;
   border-radius: var(--radius-s);
-  background-color: var(--phiolet-line);
-}
-
-/* Obsidian leaves the space out when only an empty line lies between two headings. */
-.theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header.cm-active::before {
-  top: -2px;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle at 100% 100%, var(--phiolet-line) calc(var(--radius-s) - 0.5px), transparent var(--radius-s)),
+    radial-gradient(circle at 0 100%, var(--phiolet-line) calc(var(--radius-s) - 0.5px), transparent var(--radius-s)),
+    linear-gradient(var(--phiolet-line), var(--phiolet-line)),
+    linear-gradient(var(--phiolet-line), var(--phiolet-line));
+  background-position:
+    left top,
+    right top,
+    center top,
+    left var(--radius-s);
+  background-size:
+    var(--radius-s) var(--radius-s),
+    var(--radius-s) var(--radius-s),
+    calc(100% - var(--radius-s) * 2) calc(var(--radius-s) + 1px),
+    100% 100%;
 }
 
 /* In a code block the band stays inside the frame and has a purple edge. */
@@ -1182,7 +1215,7 @@ ${strokeRules}
 }
 
 /* Changed lines in a diff have a band across the code block, in reading view and in the editor.
-   The current line keeps it and shows only the purple edge. */
+   In the editor the span paints a full-width layer behind the line, leaving room for the active edge. */
 .theme-light .markdown-rendered pre .language-diff > .token:is(.inserted, .deleted) {
   display: block;
   margin-inline: calc(var(--size-4-4) * -1);
@@ -1190,14 +1223,38 @@ ${strokeRules}
   line-height: calc(var(--font-text-size) * var(--line-height-normal));
 }
 
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep the language flair on the opening fence above the first code line's stacking context. */
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  z-index: 1;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-positive::before,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-negative::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
 .theme-light pre .language-diff > .token.inserted,
-.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:has(> .cm-hmd-codeblock.cm-positive) {
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-positive::before {
   background-color: var(--phiolet-line-added);
 }
 
 .theme-light pre .language-diff > .token.deleted,
-.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:has(> .cm-hmd-codeblock.cm-negative) {
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-negative::before {
   background-color: var(--phiolet-line-removed);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-active > .cm-hmd-codeblock.cm-positive::before,
+.theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-active > .cm-hmd-codeblock.cm-negative::before {
+  left: 2px;
 }
 
 /* While you edit a code block, its first and last line are gray like other Markdown signs. */
@@ -1206,18 +1263,21 @@ ${strokeRules}
 }
 
 /* The editor gives functions, classes, parameters and variables one class. A function or a class comes
-   after a keyword or a type, and no operator follows it. */
+   after a keyword or a type. So does a declared variable, as in \`const x =\`, and a parameter after one
+   with a type, and those get the same colour. Other parameters are plain text. */
 .theme-light .cm-hmd-codeblock.cm-def {
   color: var(--phiolet-fg);
 }
 
-.theme-light :is(.cm-keyword, .cm-type, .cm-variable-3) + .cm-hmd-codeblock + .cm-hmd-codeblock.cm-def:not(:has(+ .cm-hmd-codeblock + .cm-operator)),
+.theme-light :is(.cm-keyword, .cm-type, .cm-variable-3) + .cm-hmd-codeblock + .cm-hmd-codeblock.cm-def,
 .theme-light .cm-hmd-codeblock.cm-callee {
   color: var(--phiolet-fn);
 }
 
-/* In the editor a key in YAML has the class of a constant, and a selector in CSS that of a string. */
-.theme-light .cm-hmd-codeblock.cm-atom:has(+ .cm-meta) {
+/* In the editor a key in YAML has the class of a constant, and a selector in CSS that of a string.
+   A YAML key is the first span on its line or follows a list or flow marker. */
+.theme-light .cm-hmd-codeblock.cm-atom:first-of-type,
+.theme-light .cm-meta + .cm-hmd-codeblock.cm-atom {
   color: var(--phiolet-kw);
 }
 
@@ -1412,7 +1472,7 @@ ${tokens(levelTokens(deep.p))}
 export function build() {
   write('obsidian/Phiolet/manifest.json', {
     name: PROJECT.name,
-    version: PROJECT.version,
+    version: '1.0.1', // its own number: Obsidian offers an update only when this one changes
     minAppVersion: MIN_APP_VERSION,
     author: PROJECT.author,
     authorUrl: `https://github.com/${PROJECT.author}`,
