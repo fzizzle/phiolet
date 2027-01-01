@@ -85,7 +85,7 @@ local function editor(p, config)
     PmenuKind = { fg = p.type, bg = p.float },
     PmenuKindSel = { fg = p.type, bg = p.row },
     PmenuExtra = { fg = p.muted, bg = p.float },
-    PmenuExtraSel = { fg = p.muted, bg = p.row },
+    PmenuExtraSel = { fg = p.label or p.muted, bg = p.row },
     PmenuMatch = { fg = p.kw, bold = true },
     PmenuMatchSel = { fg = p.kw, bold = true },
     PmenuSbar = { bg = p.float },
@@ -314,19 +314,19 @@ local function lsp(p)
 
     DiagnosticError = { fg = p.err },
     DiagnosticWarn = { fg = p.warn },
-    DiagnosticInfo = { fg = p.blue },
+    DiagnosticInfo = { fg = p.info or p.blue },
     DiagnosticHint = { fg = p.muted },
     DiagnosticOk = { fg = p.add },
     DiagnosticUnnecessary = { fg = p.muted },
     DiagnosticDeprecated = { sp = p.dim, strikethrough = true },
     DiagnosticVirtualTextError = { fg = p.err, bg = p.errBg },
     DiagnosticVirtualTextWarn = { fg = p.warn, bg = p.warnBg },
-    DiagnosticVirtualTextInfo = { fg = p.blue, bg = p.infoBg },
+    DiagnosticVirtualTextInfo = { fg = p.info or p.blue, bg = p.infoBg },
     DiagnosticVirtualTextHint = { fg = p.muted, bg = p.side },
     DiagnosticVirtualTextOk = { fg = p.add, bg = p.addBg },
     DiagnosticUnderlineError = { sp = p.err, undercurl = true },
     DiagnosticUnderlineWarn = { sp = p.warn, undercurl = true },
-    DiagnosticUnderlineInfo = { sp = p.blue, undercurl = true },
+    DiagnosticUnderlineInfo = { sp = p.info or p.blue, undercurl = true },
     DiagnosticUnderlineHint = { sp = p.dim, undercurl = true },
     DiagnosticUnderlineOk = { sp = p.add, undercurl = true },
   }
@@ -660,7 +660,7 @@ local function plugins(p)
   end
 
   -- notifications: the icon and the title carry the level, the box stays quiet
-  local levels = { Error = p.err, Warn = p.warn, Info = p.blue, Debug = p.muted, Trace = p.muted }
+  local levels = { Error = p.err, Warn = p.warn, Info = p.info or p.blue, Debug = p.muted, Trace = p.muted }
   for level, colour in pairs(levels) do
     groups["SnacksNotifier" .. level] = float
     groups["SnacksNotifierBorder" .. level] = { link = "FloatBorder" }

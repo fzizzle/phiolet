@@ -27,8 +27,8 @@ function dayColours(t) {
     doc: lavender, // the text beside that menu, and popups without a frame
     fold: oklch(t.L - 0.015, 0.012 + t.ink / 8, 285), // a closed fold: much grayer than a changed line
 
-    // The picked row of a menu keeps the colours of its text and its match marks, so it is a little paler than `selSoft`.
-    row: oklch(t.L - 0.06, 0.06, 286),
+    // The picked row of a menu keeps the colours of its text and its match marks.
+    row: p.selSoft,
     soft: p.selSoft, // the second section of the status line
 
     // The cursor in a selection: a violet ink. The terminal chooses the colour of the character on it, and Phiolet
@@ -40,7 +40,7 @@ function dayColours(t) {
     kwSmall: p.kwSmall, kwRow: p.kwRow, // the purple for small text on a panel or a tint, and for matched letters on a picked row
     kwMenu: mix(p.kwSmall, p.kwRow, 0.3), // matched letters where one colour has to work on a picked row and on the others
     leaf: oklch(0.6 - t.ink, 0.14, 136), // bullets: the green of numbers, but brighter, because a filled dot needs less contrast than text
-    ignored: p.ignored, renamed: p.renamed, warnMark: p.warnMark,
+    ignored: p.ignored, renamed: p.renamed, warnMark: p.warnMark, info: p.info,
 
     guideOn: p.edge, // the active indent guide: pale, because a strong purple bar at the left marks a change
 

@@ -66,7 +66,8 @@ function vscodeColors(t) {
   // same word, faint so that the selection stays the first thing you see, and a solid one the matching
   // brackets.
   const sel = p.selCode ?? p.sel;
-  const blue = p.light ? p.fn : p.kw; // links and information: blue in both, while keywords and functions swap roles
+  const blue = p.light ? p.fn : p.kw; // links stay blue in both modes
+  const info = p.info ?? blue;
   const hint = readable(p.dim, p.muted, p.hi); // code lenses, and ghost text in the dark themes
   // The same word elsewhere. In light it is a thin layer of the selection colour, which changes nothing
   // where it lies on the selection itself.
@@ -84,14 +85,15 @@ function vscodeColors(t) {
   // swapped them until 1.145.
   const match = veil(found.word, p.bg);
   const matchBorder = alpha(p.find ?? p.warn, 0.45);
-  const current = p.findLit ?? oklch(0.5, 0.1, 82), currentBorder = p.find ?? p.warn;
-  const currentSoft = alpha(p.findSoft ?? current, 0.95); // where the text keeps its colours
+  const current = p.findLit ?? oklch(0.5, 0.1, 82), currentBorder = p.findCur ?? p.warn;
+  // The terminal keeps its ANSI colours even on the current match. Distinguish it by its border.
+  const currentSoft = alpha(p.light ? found.line : current, 0.95);
   const staged = (c) => mix(c, p.bg, p.light ? 0.25 : 0.45);
   return {
     focusBorder: p.focus,
     foreground: p.fg,
     disabledForeground: p.dim,
-    descriptionForeground: p.muted,
+    descriptionForeground: p.label ?? p.muted,
     errorForeground: p.err,
     strongForeground: p.fg,
     'icon.foreground': p.punct,
@@ -114,7 +116,7 @@ function vscodeColors(t) {
     'button.secondaryBackground': p.control?.fill ?? p.hi,
     'button.secondaryForeground': p.fg,
     'button.secondaryHoverBackground': p.control?.hover ?? p.active,
-    ...(p.light ? { 'button.secondaryBorder': p.edge } : {}),
+    ...(p.light ? { 'button.secondaryBorder': p.muted } : {}),
     'toolbar.hoverBackground': p.active,
     'toolbar.activeBackground': p.border,
     'checkbox.background': p.light ? pop : p.side,
@@ -123,7 +125,7 @@ function vscodeColors(t) {
 
     'input.background': pop,
     'input.foreground': p.fg,
-    'input.border': p.border,
+    'input.border': p.fieldEdge ?? p.border,
     'input.placeholderForeground': readable(p.dim, p.muted, pop),
     'inputOption.activeBackground': alpha(p.focus, 0.35),
     'inputOption.activeBorder': p.focus,
@@ -134,10 +136,10 @@ function vscodeColors(t) {
     'inputValidation.warningBackground': p.side,
     'inputValidation.warningBorder': warnMark,
     'inputValidation.infoBackground': p.side,
-    'inputValidation.infoBorder': blue,
+    'inputValidation.infoBorder': info,
     'dropdown.background': pop,
     'dropdown.foreground': p.fg,
-    'dropdown.border': p.border,
+    'dropdown.border': p.fieldEdge ?? p.border,
     'dropdown.listBackground': pop,
 
     // The count beside a filtered folder has the background of a filter match and the text colour of a
@@ -162,7 +164,7 @@ function vscodeColors(t) {
     'list.focusOutline': p.focus,
     'list.highlightForeground': p.kw,
     'list.focusHighlightForeground': p.kwRow ?? blue,
-    'list.deemphasizedForeground': p.muted,
+    'list.deemphasizedForeground': p.label ?? p.muted,
     'list.invalidItemForeground': p.err,
     'list.filterMatchBackground': match,
     'list.filterMatchBorder': matchBorder,
@@ -292,7 +294,7 @@ function vscodeColors(t) {
     'editorOverviewRuler.border': NONE,
     'editorOverviewRuler.errorForeground': p.err,
     'editorOverviewRuler.warningForeground': warnMark,
-    'editorOverviewRuler.infoForeground': blue,
+    'editorOverviewRuler.infoForeground': info,
     'editorOverviewRuler.findMatchForeground': alpha(p.find ?? p.warn, 0.7),
     'editorOverviewRuler.bracketMatchForeground': spot(0.7, 0.55),
     'editorOverviewRuler.rangeHighlightForeground': spot(0.7, 0.55),
@@ -309,7 +311,7 @@ function vscodeColors(t) {
     'editorOverviewRuler.deletedForeground': p.err,
     'editorError.foreground': p.err,
     'editorWarning.foreground': warnMark,
-    'editorInfo.foreground': blue,
+    'editorInfo.foreground': info,
     'editorHint.foreground': p.muted,
     'editorMarkerNavigationError.headerBackground': veil(removed.line, p.bg),
     'editorMarkerNavigationWarning.headerBackground': veil(caution.line, p.bg),
@@ -469,7 +471,7 @@ function vscodeColors(t) {
     'notificationToast.border': p.border,
     'notificationsErrorIcon.foreground': p.err,
     'notificationsWarningIcon.foreground': warnMark,
-    'notificationsInfoIcon.foreground': blue,
+    'notificationsInfoIcon.foreground': info,
 
     'breadcrumb.background': p.bar ?? p.bg,
     'breadcrumb.foreground': p.muted,
@@ -525,8 +527,8 @@ function vscodeColors(t) {
     'terminal.ansiBrightWhite': a.brightWhite,
     'terminal.findMatchBackground': currentSoft,
     'terminal.findMatchBorder': currentBorder,
-    'terminal.findMatchHighlightBackground': match,
-    'terminal.findMatchHighlightBorder': matchBorder,
+    'terminal.findMatchHighlightBackground': p.light ? veil(found.line, p.side) : match,
+    'terminal.findMatchHighlightBorder': p.find ?? matchBorder,
     'terminal.initialHintForeground': readable(p.dim, p.muted, p.side),
     'terminal.dropBackground': alpha(p.focus, 0.25),
     'terminalCommandDecoration.defaultBackground': p.muted,
@@ -614,7 +616,7 @@ function vscodeColors(t) {
     'chart.line': p.accent,
     'chart.axis': alpha(p.muted, 0.5),
     'chart.guide': alpha(p.muted, 0.2),
-    'markdownAlert.note.foreground': blue,
+    'markdownAlert.note.foreground': info,
     'markdownAlert.tip.foreground': p.num,
     'markdownAlert.important.foreground': p.title,
     'markdownAlert.warning.foreground': p.warn,

@@ -22,9 +22,9 @@ gui:
   lightTheme:
     activeBorderColor: ['#5b3fb7', bold]
     inactiveBorderColor: ['#7a73ae']
-    searchingActiveBorderColor: ['#057073', bold]
-    optionsTextColor: ['#0466b3']
-    selectedLineBgColor: ['#cfcfff']
+    searchingActiveBorderColor: ['#076569', bold]
+    optionsTextColor: ['#065ca2']
+    selectedLineBgColor: ['#dad9f7']
     selectedLineFgColor: [bold]
     inactiveViewSelectedLineBgColor: ['#d7d6ed']
     cherryPickedCommitFgColor: ['#ffffff']

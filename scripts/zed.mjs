@@ -89,7 +89,7 @@ function zedStyle(t) {
   const { p } = t;
   const a = ansi(p);
   // Backgrounds for lines and messages with a status. A layer of red itself would turn pink on violet.
-  const { added, removed, incoming, caution, match } = washes(t);
+  const { added, removed, incoming, caution } = washes(t);
   const dimmed = (c) => mix(c, p.side, 0.35);
   const status = (name, c, background = alpha(c, 0.14)) => ({ [name]: c, [`${name}.background`]: background, [`${name}.border`]: alpha(c, 0.4) });
   const terminal = {};
@@ -105,7 +105,7 @@ function zedStyle(t) {
   const bar = p.light ? p.accent : p.muted; // scrollbars and active indent guides, drawn translucent
   const control = p.control ?? { fill: p.hi, hover: p.active, down: p.border, off: p.hover };
   const ignored = p.ignored ?? p.dim;
-  const info = p.find ?? link; // also the marks of search matches in the scrollbar, so in light it is their teal
+  const info = p.info ?? link; // also used for the search marks in the scrollbar
   const onBadge = p.onDark ?? p.bg;
   // The modes that select text have a pale lilac badge with dark text, and the normal mode a violet one with white text.
   const [visual, onVisual] = p.light ? [p.selSoft, p.fg] : [p.accent, onBadge];
@@ -136,9 +136,8 @@ function zedStyle(t) {
     'element.active': control.down,
     'element.selected': p.open ?? p.active, // the open file in the project panel, always on screen, so quieter than a picked row
     'element.disabled': control.off,
-    // Selected text in popups, the agent panel and rendered Markdown. Zed's own value, the selection
-    // colour at a quarter of its strength, is only strong enough in the light themes.
-    ...(p.light ? {} : { 'element.selection_background': p.sel }),
+    // Selected text in popups, the agent panel and rendered Markdown.
+    'element.selection_background': p.selPale ?? p.sel,
     'drop_target.background': alpha(p.focus, 0.3),
     'drop_target.border': p.focus,
     'ghost_element.background': NONE,
@@ -168,8 +167,7 @@ function zedStyle(t) {
     'tab.active_background': p.bar ?? p.bg,
     // Zed has no text colour for a highlight. It lightens text on a dark highlight by itself
     // (the editor setting minimum_contrast_for_highlights), which the search matches of the light themes
-    // rely on. Their selection is pale enough for Zed to leave the text alone at the default of 45. A
-    // setting of 75 turns selected text almost black.
+    // rely on. Raising it also changes the colours of selected text.
     ...(p.light
       ? { 'search.match_background': p.findLift, 'search.active_match_background': p.findUnder }
       // Zed also selects the current match, and the selection drawn over it takes away a part of the amber.
@@ -207,7 +205,7 @@ function zedStyle(t) {
     'editor.indent_guide_active': alpha(bar, 0.5),
     'editor.document_highlight.read_background': p.wordStrong ?? alpha(p.sel, 0.5),
     'editor.document_highlight.write_background': p.selSoft ?? alpha(p.sel, 0.75),
-    'editor.document_highlight.bracket_background': alpha(p.focus, 0.3),
+    'editor.document_highlight.bracket_background': alpha(p.focus, p.light ? 0x20 / 255 : 0.3),
 
     'terminal.background': p.side,
     'terminal.ansi.background': p.side,
@@ -250,7 +248,7 @@ function zedStyle(t) {
     ...status('hidden', p.dim),
     ...status('hint', p.muted),
     ...status('ignored', ignored),
-    ...status('info', info, veil(p.light ? match.line : incoming.line, p.bg)),
+    ...status('info', info, veil(incoming.line, p.bg)),
     ...status('modified', p.kwSmall ?? p.mod), // file names. The marks beside the code are version_control.modified
     ...status('predictive', ghost(p)),
     ...status('renamed', p.renamed ?? p.type),

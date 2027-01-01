@@ -48,18 +48,18 @@
   "light": {
     "primary": "#684fc8",
     "on_primary": "#ffffff",
-    "secondary": "#0264ac",
+    "secondary": "#045a9c",
     "on_secondary": "#ffffff",
     "tertiary": "#362bb1",
     "on_tertiary": "#ffffff",
     "error": "#b32707",
     "on_error": "#ffffff",
-    "surface": "#e4e5f4",
+    "surface": "#e7e7f5",
     "on_surface": "#141423",
     "surface_container": "#f4f5fc",
     "on_surface_variant": "#5d5a73",
-    "outline_variant": "#aca6d9",
-    "hover": "#c8c8fb",
+    "outline_variant": "#85829d",
+    "hover": "#d6d6f3",
     "on_hover": "#141423",
     "terminal": {
       "normal": {
@@ -83,9 +83,9 @@
         "white": "#2d2b3f"
       },
       "foreground": "#141423",
-      "background": "#e4e5f4",
+      "background": "#e7e7f5",
       "selection_fg": "#141423",
-      "selection_bg": "#c6c2e6",
+      "selection_bg": "#d7d5ee",
       "cursor_text": "#ffffff",
       "cursor": "#684fc8"
     }

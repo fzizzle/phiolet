@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Phiolet Light",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A dark theme on a gray with a little ultraviolet in it, with lilac icons.",
   "icons": {
     "128": "icon128.png"

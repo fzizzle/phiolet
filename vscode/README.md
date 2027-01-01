@@ -15,8 +15,8 @@ Phiolet is a high-contrast theme for Visual Studio Code and VSCodium. Code is co
 | Phiolet | Dark | `#1c1d28` |
 | Phiolet Light | Dark | `#242533` |
 | Phiolet Lighter | Dark | `#2b2c3d` |
-| Phiolet Day | Light | `#eeeff8` |
-| Phiolet Day Haze | Light | `#e4e5f4` |
+| Phiolet Day | Light | `#f0f1f9` |
+| Phiolet Day Haze | Light | `#e7e7f5` |
 
 The five dark themes are one design at five levels of darkness. The code and text colours are the same in all of them. Phiolet Light is a dark theme too: its name only means that it is lighter than Phiolet.
 
@@ -55,7 +55,7 @@ Use `codium` in place of `code` for VSCodium.
 
 - Phiolet needs version 1.111 or newer of VS Code or VSCodium. That is the first version in which a theme can recolour matching brackets, which the light themes do.
 - Code blocks in the Markdown preview keep the colours of VS Code. A theme cannot change them.
-- VS Code does not recolour selected text. In the light themes the purple of keywords has a contrast of 4.5 to 1 or more on the page and 3.9 to 1 or more on a selection.
+- VS Code does not recolour selected text. In the light themes, violet keywords have a contrast of about 6 to 1 on the page and 5 to 1 on a selection.
 - The file icons come from your file icon theme, not from Phiolet.
 - If a colour looks wrong, check `workbench.colorCustomizations` and `editor.tokenColorCustomizations` in your settings. They take priority over the theme.
 

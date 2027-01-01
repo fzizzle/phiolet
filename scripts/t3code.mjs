@@ -72,7 +72,7 @@ function roles(t) {
     text: p.fg,
     textMuted: light ? p.muted : p.comment,
     border: p.border,
-    input: light ? p.edge : p.border,
+    input: p.fieldEdge ?? p.border,
     focus: light ? p.focus : p.accent,
     accent: p.accent,
     accentForeground: onAccent,
@@ -90,8 +90,8 @@ function roles(t) {
     warning: p.warn,
     warningForeground: p.warn,
     warningSurface: caution.line,
-    update: link(p),
-    updateForeground: link(p),
+    update: p.info ?? link(p),
+    updateForeground: p.info ?? link(p),
     updateSurface: incoming.line,
 
     accentSurface: light ? p.hover : violet(0.4, 0.1), // hovered buttons and menu entries
@@ -178,9 +178,9 @@ function interfaceCss(t, colors) {
 
   return [
     `${root} { ${list({
-      info: blue, 'info-foreground': blue,
+      info: p.info ?? blue, 'info-foreground': p.info ?? blue,
       success: p.add, 'success-foreground': p.add,
-      guest: p.accent, 'guest-foreground': p.accent, // messages from a guest, pink in the app
+      guest: p.accent, 'guest-foreground': p.light ? p.kw : p.accent, // messages from a guest, pink in the app
       'document-icon-stroke': p.str, // PDF, Word and similar files, each in its own colour in the app
       ...Object.fromEntries(Object.entries(chips).map(([kind, colour]) => [`context-chip-${kind}`, colour])),
       // Search in the file viewer and the diffs. One text colour serves both backgrounds, so the current match has to stay dark enough for white.
@@ -199,7 +199,7 @@ function interfaceCss(t, colors) {
     `${root} diffs-container { ${list({
       'diffs-editor-cursor-fg': p.accent,
       'diffs-editor-selection-bg': p.light ? selectedCode(t) : violet(0.33, 0.1), // in dark deeper than p.sel, because the app's gray comments are dim
-      'diffs-editor-error-fg': p.err, 'diffs-editor-warning-fg': p.warn, 'diffs-editor-info-fg': blue,
+      'diffs-editor-error-fg': p.err, 'diffs-editor-warning-fg': p.warn, 'diffs-editor-info-fg': p.info ?? blue,
     })} }`,
     `${root} .file-preview-virtualizer { background: ${colors.codeBackground} !important; }`, // the space below a short file
     // The app has a second set of diff colours, blue and orange, for people who cannot tell red from green. Leave that alone.
@@ -309,7 +309,7 @@ function lightCss(t, { root, list }) {
     style('[data-thread-terminal-drawer]', { 'border-top-color': p.edge }),
 
     // The message box
-    rule('[data-slot=composer-shell]', { 'chat-composer-contrast-outline': p.edge }),
+    rule('[data-slot=composer-shell]', { 'chat-composer-contrast-outline': p.fieldEdge }),
     rule('[data-slot=composer-shell]:focus-within', { 'chat-composer-contrast-outline': p.accent }),
     style('[data-slot=composer-shell]:focus-within [data-slot=composer-host]', { 'box-shadow': `0 0 0 3px ${alpha(p.accent, 0.14)}` }),
     rule('.ultrathink-frame', { 'ultrathink-spectrum': `linear-gradient(120deg, ${[p.accent, p.str, p.fn, p.find, p.findLit, p.accent, p.kwRow].join(', ')})` }),

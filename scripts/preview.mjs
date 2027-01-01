@@ -234,7 +234,7 @@ function palettePage(variant) {
     ['Punctuation', token('Operators and punctuation'), '( [ { } ] )', false],
     ['Line numbers', c['editorLineNumber.foreground'], '12  13  14', false],
     ['Errors', c['editorError.foreground'], 'NameError', false],
-    ['Warnings', c['editorWarning.foreground'], '1 warning', false],
+    ['Warnings', c['list.warningForeground'], '1 warning', false],
     ['Added lines', c['editorGutter.addedBackground'], '7 passed', false],
   ];
   return `<!doctype html><html><head><meta charset="utf-8"><style>

@@ -505,8 +505,8 @@ const THEMES=[
   ['Phiolet','Phiolet','dark','#ffffff #dee0e2 #c4c6c8 #87c8ff #dac8ff #98a8ff #abf0ff #ceecbe #b1b3b5 #1c1d28 #171821 #242532 #303141 #3e3f54 #dac8ff #8687df #ffb5ab #ffe4a2'],
   ['Light','Phiolet Light','dark','#ffffff #dee0e2 #c4c6c8 #87c8ff #dac8ff #98a8ff #abf0ff #ceecbe #b1b3b5 #242533 #1f202b #2d2e3e #393a4e #41425d #dac8ff #8687df #ffb5ab #ffe4a2'],
   ['Lighter','Phiolet Lighter','dark','#ffffff #dee0e2 #c4c6c8 #87c8ff #dac8ff #98a8ff #abf0ff #ceecbe #b1b3b5 #2b2c3d #262734 #343548 #404158 #404260 #dac8ff #8687df #ffb5ab #ffe4a2'],
-  ['Day','Phiolet Day','light','#141423 #3d3a51 #66637c #7058d2 #0466b3 #3b30b6 #057073 #4a7137 #74718b #eeeff8 #e6e6f6 #fafafe #cdcce6 #dedaff #7058d2 #7058d2 #b32707 #8e5b01'],
-  ['Day Haze','Phiolet Day Haze','light','#141423 #3d3a51 #605d77 #684fc8 #0264ac #362bb1 #056a6e #456b31 #6e6b85 #e4e5f4 #dcdcee #f1f1fe #c3c3de #d4cfff #684fc8 #684fc8 #b32707 #865600'],
+  ['Day','Phiolet Day','light','#141423 #3d3a51 #5d5a73 #6046be #065ca2 #3b30b6 #076569 #3c5e23 #626079 #f0f1f9 #eaebf7 #fafafe #c5c2e5 #dedaff #7058d2 #7058d2 #b32707 #7c5006'],
+  ['Day Haze','Phiolet Day Haze','light','#141423 #3d3a51 #5d5a73 #5b3fb7 #045a9c #362bb1 #076065 #395b20 #5d5a73 #e7e7f5 #e0e1f1 #f1f1fe #bab9dd #d8d3fe #684fc8 #684fc8 #b32707 #754c05'],
 ].map(([label,name,mode,row])=>({label,name,mode,c:Object.fromEntries(row.split(' ').map((v,i)=>[ROLES[i],v]))}))
 /* What you choose is kept in this browser and nowhere else, so it's still here when you come back from the terminal. */
 let memo={};try{const m=JSON.parse(localStorage.getItem('phiolet'));if(m&&typeof m==='object')memo=m}catch{}

@@ -1,6 +1,6 @@
 # Phiolet
 
-Phiolet is a high-contrast Obsidian theme in blues and purples. Headings are purple, links are blue and tags are indigo, on white text in dark mode and on near-black text in light mode. The theme has five dark levels, from Deep to Lighter, and two light themes, Day and Day Haze. The dark levels differ only in their backgrounds. Day Haze has a deeper page than Day, and its text colours are deeper to match.
+Phiolet is a high-contrast Obsidian theme in blues and purples. Headings are purple, links are blue and tags are indigo, on white text in dark mode and on near-black text in light mode. The theme has five dark levels, from Deep to Lighter, and two light themes, Day and Day Haze. The dark levels differ only in their backgrounds. Day Haze has a deeper page than Day, and most code colours are deeper to match.
 
 ![One note in Obsidian, half in the dark theme and half in the light theme.](screenshot.png)
 
@@ -14,7 +14,7 @@ Phiolet is not in Obsidian's list of community themes yet, so you install it by 
 2. Copy `manifest.json` and `theme.css` into that folder. In the main Phiolet repository, both files are in the folder [`obsidian/Phiolet`](https://github.com/fzizzle/phiolet/tree/main/obsidian/Phiolet).
 3. Restart Obsidian, open **Settings → Appearance → Themes** and choose **Phiolet**.
 
-To update, replace the two files. A theme that you install by hand does not update by itself.
+To update, replace the two files. If you use the [Day Haze snippet](snippets/phiolet-day-haze.css), replace it too. A theme that you install by hand does not update by itself.
 
 ## Choose a level
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Phiolet Day Haze",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A light theme on a pale lilac-gray, with violet icons.",
   "icons": {
     "128": "icon128.png"
@@ -79,9 +79,9 @@
         35
       ],
       "ntp_background": [
-        228,
-        229,
-        244
+        231,
+        231,
+        245
       ],
       "ntp_text": [
         20,

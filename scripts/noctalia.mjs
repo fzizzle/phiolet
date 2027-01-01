@@ -29,7 +29,7 @@ function mode(theme) {
     on_surface: p.fg,
     surface_container: light ? p.pop : p.hi,  // cards sit above the panel in both modes
     on_surface_variant: p.muted,
-    outline_variant: p.edge ?? p.border,      // lines, and the track of a switch that is off
+    outline_variant: p.fieldEdge ?? p.border, // lines, and the track of a switch that is off
     hover: light ? p.selSoft : p.buttonHover, // quieter than the accent of a chosen button: lavender in light, the Ultra Violet in dark
     on_hover: p.fg,
 

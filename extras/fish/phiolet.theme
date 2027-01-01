@@ -4,43 +4,43 @@
 # The [unknown] section is for terminals that do not report their colours. It repeats the dark one.
 
 [light]
-# preferred_background: eeeff8
+# preferred_background: f0f1f9
 fish_color_normal 141423
-fish_color_command 0466b3
-fish_color_builtin 0466b3
-fish_color_function 0466b3
-fish_color_keyword 684fc8 --italics
+fish_color_command 065ca2
+fish_color_builtin 065ca2
+fish_color_function 065ca2
+fish_color_keyword 6046be --italics
 fish_color_quote 3b30b6
 fish_color_redirection 3d3a51
 fish_color_end 3d3a51
 fish_color_error b32707
 fish_color_param 141423
-fish_color_option 057073
+fish_color_option 076569
 fish_color_valid_path --underline
-fish_color_comment 66637c --italics
-fish_color_operator 057073
-fish_color_escape 057073
+fish_color_comment 5d5a73 --italics
+fish_color_operator 076569
+fish_color_escape 076569
 fish_color_autosuggestion 776aac
-fish_color_selection 141423 --background=cdcae9
+fish_color_selection 141423 --background=dfdef2
 fish_color_search_match ffffff --background=02787b
 fish_color_history_current --bold
-fish_color_cwd 684fc8
-fish_color_cwd_root 8e5b01
+fish_color_cwd 6046be
+fish_color_cwd_root 7c5006
 fish_color_user 3d3a51
 fish_color_host 3d3a51
-fish_color_host_remote 0466b3
+fish_color_host_remote 065ca2
 fish_color_status b32707
 fish_color_cancel 626079
 fish_pager_color_progress ffffff --background=7058d2
 fish_pager_color_background
-fish_pager_color_prefix 684fc8 --bold
+fish_pager_color_prefix 6046be --bold
 fish_pager_color_completion 141423
-fish_pager_color_description 66637c --italics
+fish_pager_color_description 5d5a73 --italics
 fish_pager_color_secondary_background
-fish_pager_color_secondary_prefix 684fc8 --bold
+fish_pager_color_secondary_prefix 6046be --bold
 fish_pager_color_secondary_completion 141423
-fish_pager_color_secondary_description 66637c --italics
-fish_pager_color_selected_background --background=cfcfff
+fish_pager_color_secondary_description 5d5a73 --italics
+fish_pager_color_selected_background --background=dad9f7
 fish_pager_color_selected_prefix 5b3fb7 --bold
 fish_pager_color_selected_completion 141423
 fish_pager_color_selected_description 3d3a51 --italics

@@ -39,7 +39,7 @@ function look(t) {
 
       toolbar_field: field,
       toolbar_field_text: p.fg,
-      toolbar_field_border: p.edge ?? field,
+      toolbar_field_border: p.fieldEdge ?? field,
       toolbar_field_focus: light ? p.pop : p.border,
       toolbar_field_text_focus: p.fg,
       toolbar_field_border_focus: p.focus,

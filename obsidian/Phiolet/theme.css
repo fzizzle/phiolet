@@ -113,51 +113,53 @@ settings:
 /* Phiolet Day */
 .theme-light,
 .theme-light.phiolet-light-day {
-  --phiolet-side: #e6e6f6;
-  --phiolet-bg: #eeeff8;
-  --phiolet-hover: #dad9f7;
+  --phiolet-side: #eaebf7;
+  --phiolet-bg: #f0f1f9;
+  --phiolet-hover: #e6e6f6;
   --phiolet-hi: #e3e2f5;
-  --phiolet-active: #d3d2f1;
-  --phiolet-border: #cdcce6;
-  --phiolet-sel: #cfcfff;
+  --phiolet-active: #e0e0f7;
+  --phiolet-border: #c5c2e5;
+  --phiolet-sel: #dad9f7;
   --phiolet-pop: #fbfbfe;
   --phiolet-line: #fafafe;
   --phiolet-open: #fafafe;
   --phiolet-bar: #f4f4fe;
-  --phiolet-edge: #b6afe1;
-  --phiolet-graph-line: #a9a2d8;
+  --phiolet-edge: #b0a8e0;
+  --phiolet-field-edge: #8885a0;
+  --phiolet-graph-line: #a59dd7;
   --phiolet-control: #d7d6f0;
   --phiolet-control-hover: #d0cfeb;
   --phiolet-box: #827bbd;
   --phiolet-node: #8273d9;
   --phiolet-night: #342a62;
-  --phiolet-veil: #ccc7eeb8;
+  --phiolet-veil: #cfcbefb8;
   --phiolet-fg: #141423;
   --phiolet-label: #4f4c65;
   --phiolet-muted: #59566f;
   --phiolet-faint: #626079;
   --phiolet-dim: #8885a0;
-  --phiolet-comment: #66637c;
+  --phiolet-comment: #5d5a73;
   --phiolet-punct: #3d3a51;
-  --phiolet-title: #7058d2;
-  --phiolet-title-hover: #6046be;
-  --phiolet-title-strong: #504095;
-  --phiolet-title-small: #684fc8;
+  --phiolet-title: #6046be;
+  --phiolet-title-hover: #5039a1;
+  --phiolet-button-hover: #6046be;
+  --phiolet-title-strong: #453588;
+  --phiolet-title-small: #6046be;
   --phiolet-title-row: #5b3fb7;
-  --phiolet-link: #0466b3;
-  --phiolet-link-hover: #094d88;
+  --phiolet-link: #065ca2;
+  --phiolet-link-hover: #0a467c;
   --phiolet-tag: #3b30b6;
   --phiolet-tag-hover: #2f288a;
   --phiolet-pill: #dfe0fd;
-  --phiolet-kw: #7058d2;
-  --phiolet-fn: #0466b3;
+  --phiolet-kw: #6046be;
+  --phiolet-fn: #065ca2;
   --phiolet-str: #3b30b6;
-  --phiolet-type: #057073;
-  --phiolet-num: #4a7137;
-  --phiolet-inline: #057073;
+  --phiolet-type: #076569;
+  --phiolet-num: #3c5e23;
+  --phiolet-inline: #076569;
   --phiolet-focus: #7058d2;
   --phiolet-on-accent: #fff;
-  --phiolet-picked: #6b5abe40;
+  --phiolet-picked: #6b5abe20;
   --phiolet-mark: #7058d2;
   --phiolet-mark-orange: #b65403;
   --phiolet-mark-yellow: #986e02;
@@ -173,16 +175,16 @@ settings:
   --phiolet-find-soft: #a8efee;
   --phiolet-err: #b32707;
   --phiolet-err-hover: #9b240b;
-  --phiolet-warn: #8e5b01;
-  --phiolet-warn-hover: #7c5006;
+  --phiolet-warn: #7c5006;
+  --phiolet-warn-hover: #6c470a;
   --phiolet-warn-mark: #b17000;
   --phiolet-add: #016c3e;
   --phiolet-orange: #a94a02;
   --phiolet-tint-violet: #eae7ff;
   --phiolet-tint-indigo: #dce4fe;
-  --phiolet-tint-blue: #e5effc;
-  --phiolet-tint-teal: #def3f6;
-  --phiolet-tint-green: #e5f2e9;
+  --phiolet-tint-blue: #e6f0fd;
+  --phiolet-tint-teal: #dff3f6;
+  --phiolet-tint-green: #e6f2ea;
   --phiolet-tint-amber: #f9f0d1;
   --phiolet-tint-orange: #fee1c0;
   --phiolet-tint-red: #fce0d6;
@@ -195,63 +197,65 @@ settings:
   --color-accent-hsl: 252, 58%, 58%;
   --color-red-rgb: 179, 39, 7;
   --color-orange-rgb: 169, 74, 2;
-  --color-yellow-rgb: 142, 91, 1;
+  --color-yellow-rgb: 124, 80, 6;
   --color-green-rgb: 1, 108, 62;
-  --color-cyan-rgb: 5, 112, 115;
-  --color-blue-rgb: 4, 102, 179;
-  --color-purple-rgb: 112, 88, 210;
-  --color-pink-rgb: 96, 70, 190;
+  --color-cyan-rgb: 7, 101, 105;
+  --color-blue-rgb: 6, 92, 162;
+  --color-purple-rgb: 96, 70, 190;
+  --color-pink-rgb: 80, 57, 161;
   --background-modifier-error-rgb: 179, 39, 7;
   --background-modifier-success-rgb: 1, 108, 62;
 }
 
 /* Phiolet Day Haze */
 .theme-light.phiolet-light-haze {
-  --phiolet-side: #dcdcee;
-  --phiolet-bg: #e4e5f4;
-  --phiolet-hover: #d0cfef;
+  --phiolet-side: #e0e1f1;
+  --phiolet-bg: #e7e7f5;
+  --phiolet-hover: #dcdcee;
   --phiolet-hi: #d9d8ee;
-  --phiolet-active: #c9c8e9;
-  --phiolet-border: #c3c3de;
-  --phiolet-sel: #c8c8fb;
+  --phiolet-active: #d9d8ee;
+  --phiolet-border: #bab9dd;
+  --phiolet-sel: #d6d6f3;
   --phiolet-pop: #f4f5fc;
   --phiolet-line: #f1f1fe;
   --phiolet-open: #efeff8;
   --phiolet-bar: #ebebf8;
-  --phiolet-edge: #aca6d9;
-  --phiolet-graph-line: #a09ad1;
+  --phiolet-edge: #a69fd8;
+  --phiolet-field-edge: #85829d;
+  --phiolet-graph-line: #9c95d0;
   --phiolet-control: #cdcce8;
   --phiolet-control-hover: #c6c5e3;
   --phiolet-box: #7c75b7;
   --phiolet-node: #7c6dd2;
   --phiolet-night: #342a62;
-  --phiolet-veil: #c2bde6b8;
+  --phiolet-veil: #c6c1e8b8;
   --phiolet-fg: #141423;
   --phiolet-label: #4a475f;
   --phiolet-muted: #545169;
   --phiolet-faint: #5d5a73;
   --phiolet-dim: #82809a;
-  --phiolet-comment: #605d77;
+  --phiolet-comment: #5d5a73;
   --phiolet-punct: #3d3a51;
-  --phiolet-title: #684fc8;
-  --phiolet-title-hover: #5b3fb7;
-  --phiolet-title-strong: #4b3a8e;
-  --phiolet-title-small: #6349c1;
+  --phiolet-title: #5b3fb7;
+  --phiolet-title-hover: #4c339c;
+  --phiolet-button-hover: #5b3fb7;
+  --phiolet-title-strong: #423083;
+  --phiolet-title-small: #5b3fb7;
   --phiolet-title-row: #5639b1;
-  --phiolet-link: #0264ac;
-  --phiolet-link-hover: #074c83;
+  --phiolet-link: #045a9c;
+  --phiolet-link-hover: #094578;
   --phiolet-tag: #362bb1;
   --phiolet-tag-hover: #2c2486;
   --phiolet-pill: #d6d6f3;
-  --phiolet-kw: #684fc8;
-  --phiolet-fn: #0264ac;
+  --phiolet-kw: #5b3fb7;
+  --phiolet-fn: #045a9c;
   --phiolet-str: #362bb1;
-  --phiolet-type: #056a6e;
-  --phiolet-num: #456b31;
-  --phiolet-inline: #056a6e;
+  --phiolet-type: #076065;
+  --phiolet-num: #395b20;
+  --phiolet-inline: #076065;
   --phiolet-focus: #684fc8;
   --phiolet-on-accent: #fff;
-  --phiolet-picked: #6b5abe40;
+  --phiolet-picked: #6b5abe20;
   --phiolet-mark: #7058d2;
   --phiolet-mark-orange: #b65403;
   --phiolet-mark-yellow: #986e02;
@@ -267,16 +271,16 @@ settings:
   --phiolet-find-soft: #a3eae9;
   --phiolet-err: #b32707;
   --phiolet-err-hover: #9b240b;
-  --phiolet-warn: #865600;
-  --phiolet-warn-hover: #754c05;
+  --phiolet-warn: #754c05;
+  --phiolet-warn-hover: #66440a;
   --phiolet-warn-mark: #a96b00;
   --phiolet-add: #00663a;
   --phiolet-orange: #a94a02;
   --phiolet-tint-violet: #e2defb;
   --phiolet-tint-indigo: #d4defd;
-  --phiolet-tint-blue: #dce9fc;
-  --phiolet-tint-teal: #d7ecf1;
-  --phiolet-tint-green: #deebe5;
+  --phiolet-tint-blue: #ddeafc;
+  --phiolet-tint-teal: #d9ecf1;
+  --phiolet-tint-green: #dfece6;
   --phiolet-tint-amber: #f4ebcc;
   --phiolet-tint-orange: #fbdbb8;
   --phiolet-tint-red: #f7dbd1;
@@ -289,12 +293,12 @@ settings:
   --color-accent-hsl: 252, 52%, 55%;
   --color-red-rgb: 179, 39, 7;
   --color-orange-rgb: 169, 74, 2;
-  --color-yellow-rgb: 134, 86, 0;
+  --color-yellow-rgb: 117, 76, 5;
   --color-green-rgb: 0, 102, 58;
-  --color-cyan-rgb: 5, 106, 110;
-  --color-blue-rgb: 2, 100, 172;
-  --color-purple-rgb: 104, 79, 200;
-  --color-pink-rgb: 91, 63, 183;
+  --color-cyan-rgb: 7, 96, 101;
+  --color-blue-rgb: 4, 90, 156;
+  --color-purple-rgb: 91, 63, 183;
+  --color-pink-rgb: 76, 51, 156;
   --background-modifier-error-rgb: 179, 39, 7;
   --background-modifier-success-rgb: 0, 102, 58;
 }
@@ -669,14 +673,28 @@ settings:
   --slider-thumb-background-hover: var(--phiolet-pop);
   --flair-background: var(--phiolet-hi);
   --input-border-width-focus: 1.5px;
-  --icon-color-hover: var(--phiolet-title-hover);
+
+  /* Keep the brighter violet for controls. Text, including headings, has its own deeper violet. */
+  --caret-color: var(--phiolet-focus);
+  --icon-color-active: var(--phiolet-focus);
+  --icon-color-focused: var(--phiolet-focus);
+  --icon-color-hover: var(--phiolet-button-hover);
+  --color-accent: var(--phiolet-focus);
+  --color-accent-1: var(--phiolet-button-hover);
+  --interactive-accent: var(--phiolet-focus);
+  --interactive-accent-hover: var(--phiolet-button-hover);
+  --checkbox-color: var(--phiolet-focus);
+  --checkbox-color-hover: var(--phiolet-button-hover);
   --checkbox-border-color: var(--phiolet-box);
-  --checkbox-border-color-hover: var(--phiolet-title);
+  --checkbox-border-color-hover: var(--phiolet-focus);
+  --slider-fill-background: var(--phiolet-focus);
+  --table-selection-border-color: var(--phiolet-focus);
+  --graph-node-focused: var(--phiolet-focus);
 
   /* Shadows are violet, not black. */
   --background-modifier-box-shadow: rgba(50, 40, 122, 0.16);
-  --input-shadow: inset 0 0 0 1px var(--phiolet-edge), 0 1px 2px rgba(50, 40, 122, 0.08);
-  --input-shadow-hover: inset 0 0 0 1px color-mix(in srgb, var(--phiolet-title) 60%, transparent), 0 1px 3px rgba(50, 40, 122, 0.14);
+  --input-shadow: inset 0 0 0 1px var(--phiolet-field-edge), 0 1px 2px rgba(50, 40, 122, 0.08);
+  --input-shadow-hover: inset 0 0 0 1px var(--phiolet-faint), 0 1px 3px rgba(50, 40, 122, 0.14);
   --shadow-xs: 0 1px 6px rgba(50, 40, 122, 0.05), 0 4px 24px rgba(50, 40, 122, 0.1);
   --shadow-s: 0 1px 2px rgba(50, 40, 122, 0.06), 0 3px 8px rgba(50, 40, 122, 0.08), 0 14px 30px rgba(50, 40, 122, 0.12);
   --shadow-l: 0 2px 8px rgba(50, 40, 122, 0.1), 0 8px 26px rgba(50, 40, 122, 0.15), 0 22px 60px rgba(50, 40, 122, 0.18);
@@ -1180,7 +1198,7 @@ pre .token.deleted {
 /* In a code block the band stays inside the frame and has a purple edge. */
 .theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-line.HyperMD-codeblock.cm-active {
   background-color: var(--phiolet-line);
-  box-shadow: inset 2px 0 var(--phiolet-title);
+  box-shadow: inset 2px 0 var(--phiolet-focus);
 }
 
 /* The open tab has a purple edge at the top, paler in a pane without the focus. */
@@ -1189,7 +1207,7 @@ pre .token.deleted {
 }
 
 .theme-light .mod-root .workspace-tabs.mod-active:not(.mod-stacked) .workspace-tab-header.is-active {
-  box-shadow: 0 0 0 var(--tab-outline-width) var(--tab-outline-color), inset 0 2px var(--phiolet-title);
+  box-shadow: 0 0 0 var(--tab-outline-width) var(--tab-outline-color), inset 0 2px var(--phiolet-focus);
 }
 
 /* The icon of the open panel in a sidebar stays purple, also when that panel has the focus. */
@@ -1208,11 +1226,11 @@ pre .token.deleted {
 /* The arrow after a link to a website has the blue of the link. `:where()` keeps these rules weak,
    because Obsidian removes the arrow in a PDF. */
 :where(.theme-light) .external-link {
-  background-image: linear-gradient(transparent, transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14" fill="none" stroke="%230466b3" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M14 9H3v20h20V18M18 4h10v10M28 4 14 18"/></svg>');
+  background-image: linear-gradient(transparent, transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14" fill="none" stroke="%23065ca2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M14 9H3v20h20V18M18 4h10v10M28 4 14 18"/></svg>');
 }
 
 :where(.theme-light) .external-link:dir(rtl):not(.print *, mark *) {
-  background-image: linear-gradient(transparent, transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14" fill="none" stroke="%230466b3" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M18 9h11v20H9V18M14 4H4v10M4 4l14 14"/></svg>');
+  background-image: linear-gradient(transparent, transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14" fill="none" stroke="%23065ca2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M18 9h11v20H9V18M14 4H4v10M4 4l14 14"/></svg>');
 }
 
 :where(.theme-light) mark .external-link,
@@ -1420,7 +1438,7 @@ pre .token.deleted {
   --phiolet-tint: var(--phiolet-tint-quote);
 }
 
-/* Headings on a tint are one step deeper than on the page, to stay readable. */
+/* Headings on a tint use the same violet as small text on the sidebar. */
 .theme-light .is-flashing,
 .theme-light .callout,
 .theme-light .canvas-node.is-themed {
@@ -1430,7 +1448,7 @@ pre .token.deleted {
   --h4-color: var(--phiolet-title-small);
 }
 
-/* The title of a callout is one step deeper than its icon, for the same reason. */
+/* The title of a callout is one step deeper than its icon. */
 .theme-light .callout {
   --callout-title-color: color-mix(in srgb, var(--callout-color) 85%, var(--phiolet-fg));
   background-color: var(--phiolet-tint, color-mix(in srgb, var(--callout-color) 10%, transparent));

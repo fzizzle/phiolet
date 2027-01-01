@@ -9,7 +9,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const PROJECT = {
   name: 'Phiolet',
-  version: '1.0.0',
+  version: '1.0.1',
   author: 'fzizzle',
   url: 'https://github.com/fzizzle/phiolet',
   description: 'A high-contrast theme in blues and purples: five dark background levels and two light themes.',

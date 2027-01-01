@@ -109,6 +109,7 @@ function lightTokens(t) {
     open: p.open,
     bar: p.bar,
     edge: p.edge,
+    'field-edge': p.fieldEdge,
     // The graph view rounds the colour of its lines to steps of 32 per channel. `edge` comes out
     // pink there on Day, and this one stays violet on both.
     'graph-line': mix(p.edge, p.box, 0.25),
@@ -117,7 +118,7 @@ function lightTokens(t) {
     box: p.box,
     node: oklch(0.615 - t.ink, 0.15, 288), // notes in the graph: as deep as `box`, but livelier
     night: mix(p.sel, p.fg, 0.5), // tooltips and notices: a violet near-black under white text
-    veil: alpha(mix(p.side, p.kw, 0.22), 0.72), // over the window, behind a popup
+    veil: alpha(mix(p.side, p.accent, 0.22), 0.72), // over the window, behind a popup
 
     fg: p.fg,
     label: p.label,
@@ -128,7 +129,8 @@ function lightTokens(t) {
     punct: p.punct,
 
     title: p.title,
-    'title-hover': p.buttonHover,
+    'title-hover': p.titleHover,
+    'button-hover': p.buttonHover,
     'title-strong': deeper(p.title, 0.35),
     'title-small': p.kwSmall, // small purple text on the sidebar
     'title-row': p.kwRow, // purple text on a lavender row
@@ -151,7 +153,7 @@ function lightTokens(t) {
     picked: p.selVeil, // selected text: see-through, the text keeps its colours
 
     // text on these is white
-    mark: MODES.light.kw, // highlighted text: the purple of Day in both, because that of Haze is too close to a selection
+    mark: MODES.light.accent, // highlighted text: the purple of Day in both, because that of Haze is too close to a selection
     'mark-orange': oklch(0.56, 0.155, 50),
     'mark-yellow': oklch(0.565, 0.122, 82), // about the brightest amber that carries white text
     // the line below highlighted text, in the clear colour that white text cannot have behind it
@@ -266,7 +268,7 @@ function lightColours(l) {
 
 /** Values that have to be written as numbers, because Obsidian or a plugin takes them apart. */
 function numberVariables(p, t) {
-  const accent = hsl(p.title);
+  const accent = hsl(p.accent);
   return `  --accent-h: ${accent.h};
   --accent-s: ${accent.s}%;
   --accent-l: ${accent.l}%;
@@ -605,14 +607,28 @@ const LIGHT_ROLES = `/* Light only. The surfaces work as in the Phiolet editor t
   --slider-thumb-background-hover: var(--phiolet-pop);
   --flair-background: var(--phiolet-hi);
   --input-border-width-focus: 1.5px;
-  --icon-color-hover: var(--phiolet-title-hover);
+
+  /* Keep the brighter violet for controls. Text, including headings, has its own deeper violet. */
+  --caret-color: var(--phiolet-focus);
+  --icon-color-active: var(--phiolet-focus);
+  --icon-color-focused: var(--phiolet-focus);
+  --icon-color-hover: var(--phiolet-button-hover);
+  --color-accent: var(--phiolet-focus);
+  --color-accent-1: var(--phiolet-button-hover);
+  --interactive-accent: var(--phiolet-focus);
+  --interactive-accent-hover: var(--phiolet-button-hover);
+  --checkbox-color: var(--phiolet-focus);
+  --checkbox-color-hover: var(--phiolet-button-hover);
   --checkbox-border-color: var(--phiolet-box);
-  --checkbox-border-color-hover: var(--phiolet-title);
+  --checkbox-border-color-hover: var(--phiolet-focus);
+  --slider-fill-background: var(--phiolet-focus);
+  --table-selection-border-color: var(--phiolet-focus);
+  --graph-node-focused: var(--phiolet-focus);
 
   /* Shadows are violet, not black. */
   --background-modifier-box-shadow: ${SHADOW(0.16)};
-  --input-shadow: inset 0 0 0 1px var(--phiolet-edge), 0 1px 2px ${SHADOW(0.08)};
-  --input-shadow-hover: inset 0 0 0 1px ${fade('title', 60)}, 0 1px 3px ${SHADOW(0.14)};
+  --input-shadow: inset 0 0 0 1px var(--phiolet-field-edge), 0 1px 2px ${SHADOW(0.08)};
+  --input-shadow-hover: inset 0 0 0 1px var(--phiolet-faint), 0 1px 3px ${SHADOW(0.14)};
   --shadow-xs: 0 1px 6px ${SHADOW(0.05)}, 0 4px 24px ${SHADOW(0.1)};
   --shadow-s: 0 1px 2px ${SHADOW(0.06)}, 0 3px 8px ${SHADOW(0.08)}, 0 14px 30px ${SHADOW(0.12)};
   --shadow-l: 0 2px 8px ${SHADOW(0.1)}, 0 8px 26px ${SHADOW(0.15)}, 0 22px 60px ${SHADOW(0.18)};
@@ -1134,7 +1150,7 @@ ${strokeRules}
 /* In a code block the band stays inside the frame and has a purple edge. */
 .theme-light .markdown-source-view.mod-cm6 .cm-focused .cm-line.HyperMD-codeblock.cm-active {
   background-color: var(--phiolet-line);
-  box-shadow: inset 2px 0 var(--phiolet-title);
+  box-shadow: inset 2px 0 var(--phiolet-focus);
 }
 
 /* The open tab has a purple edge at the top, paler in a pane without the focus. */
@@ -1143,7 +1159,7 @@ ${strokeRules}
 }
 
 .theme-light .mod-root .workspace-tabs.mod-active:not(.mod-stacked) .workspace-tab-header.is-active {
-  box-shadow: 0 0 0 var(--tab-outline-width) var(--tab-outline-color), inset 0 2px var(--phiolet-title);
+  box-shadow: 0 0 0 var(--tab-outline-width) var(--tab-outline-color), inset 0 2px var(--phiolet-focus);
 }
 
 /* The icon of the open panel in a sidebar stays purple, also when that panel has the focus. */
@@ -1316,7 +1332,7 @@ ${strokeRules}
 
 ${tintRules}
 
-/* Headings on a tint are one step deeper than on the page, to stay readable. */
+/* Headings on a tint use the same violet as small text on the sidebar. */
 .theme-light .is-flashing,
 .theme-light .callout,
 .theme-light .canvas-node.is-themed {
@@ -1326,7 +1342,7 @@ ${tintRules}
   --h4-color: var(--phiolet-title-small);
 }
 
-/* The title of a callout is one step deeper than its icon, for the same reason. */
+/* The title of a callout is one step deeper than its icon. */
 .theme-light .callout {
   --callout-title-color: color-mix(in srgb, var(--callout-color) 85%, var(--phiolet-fg));
   background-color: var(--phiolet-tint, color-mix(in srgb, var(--callout-color) 10%, transparent));
@@ -1472,7 +1488,7 @@ ${tokens(levelTokens(deep.p))}
 export function build() {
   write('obsidian/Phiolet/manifest.json', {
     name: PROJECT.name,
-    version: '1.0.1', // its own number: Obsidian offers an update only when this one changes
+    version: '1.0.2', // its own number: Obsidian offers an update only when this one changes
     minAppVersion: MIN_APP_VERSION,
     author: PROJECT.author,
     authorUrl: `https://github.com/${PROJECT.author}`,

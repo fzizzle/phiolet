@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+Phiolet Day and Day Haze have lighter pages and panels, deeper code colours and paler selections. The cursor and buttons keep their brighter violet. A dark teal outline marks the current search match in the editor and terminal.
+
 ## 1.0.0
 
 The first release with a version number for general use. It has seven themes: Phiolet Deep, Phiolet Between, Phiolet, Phiolet Light and Phiolet Lighter are dark, and Phiolet Day and Phiolet Day Haze are light.

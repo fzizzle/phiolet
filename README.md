@@ -53,30 +53,30 @@ Phiolet Day is the light version. It comes in two backgrounds: Phiolet Day is a 
 
 | Theme | Editor | Sidebar and panels | Current line |
 |---|---|---|---|
-| Phiolet Day | `#eeeff8` | `#e6e6f6` | `#fafafe` |
-| Phiolet Day Haze | `#e4e5f4` | `#dcdcee` | `#f1f1fe` |
+| Phiolet Day | `#f0f1f9` | `#eaebf7` | `#fafafe` |
+| Phiolet Day Haze | `#e7e7f5` | `#e0e1f1` | `#f1f1fe` |
 
-The current line, the open file, its tab and the bar with its path are lighter than what is around them. The code colours, the grays and most status colours are a little darker in Haze, so that they read about as well there as in Day.
+The current line, the open file, its tab and the bar with its path are lighter than what is around them. Most code colours are a little deeper in Haze. Comments are the same violet-gray in both.
 
-The roles of blue and purple are swapped against the dark themes: keywords are a pastel blue-violet and functions are blue. Near-black text covers most of a light page, so the purple sits on the most frequent coloured word.
+Blue and purple swap roles in the light themes. Keywords are violet and functions are blue. The cursor and buttons use a brighter violet than the keywords.
 
 ![Twelve colour cards for Phiolet Day.](assets/palette-day.png)
 
 | Role | Colour | Contrast, Day and Haze |
 |---|---|---|
-| Plain text | `#141423` | 15.9 and 14.6 |
-| Punctuation | `#3d3a51` | 9.5 and 8.7 |
-| Comments | `#66637c`, `#605d77` in Haze | 5.0 and 5.0 |
-| Keywords, titles and headings | `#7058d2`, `#684fc8` in Haze | 4.6 and 4.7 |
-| Functions | `#0466b3`, `#0264ac` in Haze | 5.2 and 4.9 |
-| Strings | `#3b30b6`, `#362bb1` in Haze | 8.0 and 7.9 |
-| Types, and code inside Markdown text | `#057073`, `#056a6e` in Haze | 5.1 and 5.1 |
-| Numbers, constants, decorators | `#4a7137`, `#456b31` in Haze | 4.9 and 4.9 |
+| Plain text | `#141423` | 16.2 and 14.9 |
+| Punctuation | `#3d3a51` | 9.7 and 8.9 |
+| Comments | `#5d5a73` | 5.9 and 5.4 |
+| Keywords, titles and headings | `#6046be`, `#5b3fb7` in Haze | 6.0 and 6.0 |
+| Functions | `#065ca2`, `#045a9c` in Haze | 6.1 and 5.8 |
+| Strings | `#3b30b6`, `#362bb1` in Haze | 8.2 and 8.0 |
+| Types, and code inside Markdown text | `#076569`, `#076065` in Haze | 6.1 and 6.0 |
+| Numbers, constants, decorators | `#3c5e23`, `#395b20` in Haze | 6.6 and 6.4 |
 
 Search matches are teal. A highlight can only be dark with light text where the editor recolours the text on it, and the two editors differ:
 
-- **VS Code** does not recolour a selection, so the selection there is a light lilac with the code colours kept. It turns grayer while you type in another panel. Search matches are teal with dark text, because the results list of the Search view uses the same background and keeps its own text colour. The match you are on has to follow them, because versions before 1.145 swap the two text colours. Other occurrences of the same word have a pale fill and a faint violet outline, and matching brackets a solid outline. Pairs of brackets have deeper versions of the code colours.
-- **Zed** has no text colour for highlights in a theme. It lightens text that sits on a dark highlight by itself, so search matches are a teal dark enough for white text, and the match you are on is a vivid violet. The selection is a pale see-through purple, and with Zed's default settings the code on it keeps its colours. The setting `minimum_contrast_for_highlights` changes both. At its default, `45`, text on a search match has a contrast of about 3 to 1. At `75` it has about 5 to 1, but Zed then also turns selected text almost black. In its terminal panel Zed does not lighten the text on a highlight. Plain text there has a contrast of 3.3 to 1 on a search match and 3 to 1 on the match you are on, and coloured words are hard to read until you clear the search. A theme cannot change that.
+- **VS Code** does not recolour a selection, so the selection there is a light lilac with the code colours kept. It turns grayer while you type in another panel. Search matches are teal with dark text, because the results list of the Search view uses the same background and keeps its own text colour. The match you are on has to follow them, because versions before 1.145 swap the two text colours. Other occurrences of the same word have a pale fill and a faint violet outline, and matching brackets a solid outline. In the terminal, search matches are pale teal so coloured text stays readable. A darker outline marks the current match.
+- **Zed** lightens the text on search matches itself. Matches are teal and the current one is violet. The selection is a pale see-through purple. Raising `minimum_contrast_for_highlights` from its default of `45` to `75` can make search results easier to read, but also darkens selected text. In the terminal, Zed does not lighten the text. Plain text there has a contrast of about 3.3 to 1 on a search match and 3 to 1 on the current match. Coloured words can be hard to read until you clear the search.
 
 <details>
 <summary>More Phiolet Day screenshots</summary>
@@ -107,7 +107,7 @@ The first images are renders, not captures of an editor. The code is highlighted
 
 ### In the apps
 
-These are captures of the apps themselves, each in the theme called Phiolet and in Phiolet Day.
+These are captures of the apps themselves, each in the theme called Phiolet and in Phiolet Day. The light captures were taken before version 1.0.1, so their colours differ slightly from the current ones.
 
 ![Zed with Phiolet: Python code beside the file tree.](assets/zed-dark.png)
 
@@ -223,7 +223,7 @@ Phiolet needs VS Code 1.111 or newer.
 2. Install the package. Use `codium` in place of `code` for VSCodium.
 
    ```sh
-   code --install-extension phiolet-1.0.0.vsix
+   code --install-extension phiolet-1.0.1.vsix
    ```
 
 3. Run **Preferences: Color Theme** from the command palette and choose a Phiolet theme.
@@ -261,6 +261,7 @@ All theme files are generated from [`scripts/palette.mjs`](scripts/palette.mjs),
 
 ```sh
 node scripts/build.mjs          # all apps
+node scripts/check-light.mjs    # check Day and Day Haze
 node scripts/build.mjs zed nvim # only some of them
 npm install                     # once: preview.mjs needs Shiki
 node scripts/preview.mjs        # editor screenshots; needs Chromium
